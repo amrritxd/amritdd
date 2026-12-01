@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Amrit Test · Command Center</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1020;--pn:#121a33;--pn2:#0e1530;--ln:#25305a;--tx:#e6e9f5;--mu:#8a94b8;--ac:#6366f1;--ac2:#22d3ee}
+*{box-sizing:border-box}
+html{color-scheme:dark;-webkit-tap-highlight-color:transparent;scroll-behavior:smooth}
+body{margin:0;font-family:Inter,'Noto Sans Devanagari',system-ui,sans-serif;background:radial-gradient(900px 400px at 10% -10%,rgba(99,102,241,.22),transparent 60%),radial-gradient(700px 360px at 100% 0,rgba(34,211,238,.12),transparent 60%),var(--bg);color:var(--tx);min-height:100vh;padding-top:env(safe-area-inset-top)}
+::-webkit-scrollbar{display:none}
+@keyframes up{from{opacity:0;transform:translateY(10px)}}.up{animation:up .3s ease both}
+@keyframes gr{from{transform:scaleY(0)}}.gr{transform-origin:bottom;animation:gr .6s ease both}
+.pn,.card{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01)),var(--pn);border:1px solid var(--ln);border-radius:20px;box-shadow:0 14px 30px -20px rgba(0,0,0,.8)}
+.inp{width:100%;background:var(--pn2);color:var(--tx);border:1px solid var(--ln);border-radius:12px;padding:.6rem .8rem;font-size:.85rem;outline:none}
+.inp:focus{border-color:var(--ac);box-shadow:0 0 0 3px rgba(99,102,241,.25)}
+.inp option{background:#0e1530;color:#e6e9f5}
+.inp::placeholder{color:#5d6890}
+.btn{background:linear-gradient(135deg,#6366f1,#4f46e5);color:#fff;font-weight:700;border-radius:12px;padding:.55rem 1rem;font-size:.82rem;box-shadow:0 10px 20px -12px #6366f1;transition:.15s}
+.btn:active{transform:scale(.96)}.btn:disabled{opacity:.5}
+.btn2{border:1px solid var(--ln);color:#c7d2fe;font-weight:700;border-radius:12px;padding:.5rem .85rem;font-size:.78rem;background:rgba(255,255,255,.03)}
+.btn2:active{transform:scale(.96)}
+.btnr{border:1px solid rgba(248,113,113,.4);color:#fca5a5;font-weight:700;border-radius:12px;padding:.4rem .7rem;font-size:.74rem;background:rgba(248,113,113,.08)}
+.btnr:active{transform:scale(.96)}
+.btng{background:linear-gradient(135deg,#10b981,#059669);color:#fff;font-weight:700;border-radius:12px;padding:.5rem .9rem;font-size:.8rem}
+.chip{padding:.3rem .75rem;border-radius:99px;border:1px solid var(--ln);font-size:.74rem;font-weight:700;color:#a5b4fc;background:rgba(255,255,255,.03);white-space:nowrap}
+.chip.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.row{display:flex;align-items:center;gap:.7rem;padding:.65rem .9rem;border-top:1px solid rgba(255,255,255,.05)}
+.row:first-child{border-top:0}
+.av{width:38px;height:38px;border-radius:50%;object-fit:cover;flex:none;display:grid;place-items:center;font-weight:800;background:linear-gradient(135deg,#4338ca,#0891b2);color:#fff;border:1.5px solid rgba(255,255,255,.2)}
+.mu{color:var(--mu)}
+.kpi{padding:.9rem}.kpi b{display:block;font-size:1.6rem;font-weight:800;line-height:1.1}.kpi span{font-size:.68rem;color:var(--mu);font-weight:600}
+.tab{flex:none;display:flex;flex-direction:column;align-items:center;gap:1px;padding:.4rem .75rem;border-radius:14px;font-size:.62rem;font-weight:700;color:var(--mu);transition:.2s;position:relative}
+.tab span{font-size:1.05rem}.tab.on{background:rgba(99,102,241,.2);color:#c7d2fe;box-shadow:inset 0 0 0 1px rgba(99,102,241,.5)}
+.tab i{position:absolute;top:1px;right:3px;min-width:15px;height:15px;border-radius:9px;background:#ef4444;color:#fff;font-size:.55rem;font-style:normal;display:grid;place-items:center;padding:0 3px}
+.sec{font-size:.78rem;font-weight:800;color:#c7d2fe;margin:1.1rem 0 .5rem;display:flex;align-items:center;gap:.4rem}
+#toast:not(.hidden){animation:up .25s ease}
+.lbl{font-size:.66rem;font-weight:700;color:var(--mu);display:block;margin-bottom:.2rem}
+code{background:rgba(255,255,255,.08);padding:1px 5px;border-radius:6px;font-size:.72rem}
+.tog{width:44px;height:24px;border-radius:99px;background:#334;position:relative;transition:.2s;flex:none}.tog::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}.tog.on{background:#10b981}.tog.on::after{left:23px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head>
+<body>
+<div id="lock" class="hidden fixed inset-0 z-[500] grid place-items-center p-6" style="background:var(--bg)"><div class="pn p-6 w-full max-w-xs text-center"><div class="text-4xl">🔐</div><div class="font-extrabold mt-2">Admin Login</div><input id="lockEm" type="email" autocomplete="username" class="inp mt-4 text-center" placeholder="Email"><input id="lockIn" type="password" autocomplete="current-password" class="inp mt-2 text-center" placeholder="Password"><div id="lockErr" class="text-xs text-rose-400 mt-2 h-4"></div><button id="lockGo" class="btn w-full mt-2">Login</button></div></div>
+<div class="sticky top-0 z-40 backdrop-blur-xl" style="background:rgba(11,16,32,.85);border-bottom:1px solid var(--ln)">
+  <div class="max-w-5xl mx-auto px-4 pt-3 flex items-center justify-between"><div><div class="text-base font-extrabold" id="ttl">Overview</div><div class="text-[.62rem] font-semibold flex items-center gap-1.5" style="color:#34d399"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>Command Center · Live Firebase</div></div><div class="text-right"><div class="text-[.62rem] mu" id="clock"></div><div class="text-xs font-bold text-cyan-300" id="liveTop"></div></div></div>
+  <div id="tabs" class="max-w-5xl mx-auto px-3 py-2 flex gap-1 overflow-x-auto"></div>
+</div>
+<div id="main" class="max-w-5xl mx-auto px-4 pt-4 pb-24"></div>
+<div id="toast" class="fixed left-1/2 -translate-x-1/2 bottom-6 z-[600] px-4 py-2 rounded-full bg-indigo-500 text-white text-xs font-semibold shadow-lg hidden"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut,GoogleAuthProvider,signInWithPopup} from "https://www.gstatic.com/firebasejs/10.13.0/firebase-auth.js";
+import {getDatabase,ref,onValue,get,push,set,update,remove,runTransaction,query,orderByKey,limitToLast} from "https://www.gstatic.com/firebasejs/10.13.0/firebase-database.js";
+const _k="AmritEdition",_d=s=>{const b=atob(s);let o="";for(let i=0;i<b.length;i++)o+=String.fromCharCode(b.charCodeAt(i)^_k.charCodeAt(i%_k.length));return o};
+const _cfg=JSON.parse(_d("Ok8TGR0OARBWU00vCBcTOg0GBwc/PCcHOyAdEAYDEz1CLx8eFSkTO0czXS9FJB9edl1QRVYkER0cLQADIAQcS05nBQQGABsabAgWAAAqCkcSAB0LIwwBDBU1FEcXBgJMbU8WCAAkBggHDDo8DU9ISxwxEBkHU0BBIAAAAAAxSQwQABsBL0AWDBIkEQUARB0aJQ9cDx03AQsVGgoHLkMRBhlnSEsEGwAEJA4GIBBnXksVBB0HNRlfDBAsEAYaS0NMMhkdGxUiASsBCgQLNU9ISxUoFgAAHUILJQQGBhprAgAGDA0PMggBHRs3BQ4RRw4eMU9eSxkgFxoVDgYAJj4XBxAgFiAQS1VMdlhGX0N1UlxCWFpeY0FQCAQ1LQ1WU01fe1pHXUJyVF9BX15bcVcFDBZ/AQhFWw0KJQhBWRZ2UVxCXgwNIl0QXlY4")),_app=initializeApp(_cfg),db=getDatabase(_app);
+const TG_TOKEN=_d("eF1AW01yXFlGW1UvACsxGiE0Chk9GlksBzhAKDMgVzsMBTtcCSNLPTYENRgTMA=="),TG_CHAT=_d("eVRDUUB9U11DWQ=="),TG_SUM_HOUR=19;
+const $=id=>document.getElementById(id);
+const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const CLASSES=Array.from({length:12},(_,i)=>String(i+1));
+const OLDC=c=>/^(lkg|ukg)$/i.test(String(c==null?"":c).trim());
+const clsL=c=>/^\d+$/.test(c)?"Class "+c:c;
+const pct=r=>r.total?Math.round(r.score/r.total*100):0;
+const fdt=t=>t?new Date(t).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}):"";
+const ftm=ms=>{if(!ms)return"";const s=Math.round(ms/1000);return Math.floor(s/60)+"m "+String(s%60).padStart(2,"0")+"s"};
+const nk2=n=>String(n||"").trim().toLowerCase().replace(/\s+/g," ");
+const ukey=(n,c)=>(nk2(n)+"|"+c).replace(/[.$#\[\]\/]/g,"_");
+const istDay=(ms=Date.now())=>new Date(ms+19800000).toISOString().slice(0,10);
+const SUBS=["Maths","Science","English","Hindi"],SUBS_ALL=SUBS.concat(["Physics","Chemistry","Biology","History","Political Science","Geography","Economics"]),FULL_Q0=50;
+const rulesDraft=()=>{try{return localStorage.getItem("amrit_rules_draft")||RULES_TXT}catch(e){return RULES_TXT}};
+const RULES_TXT="{\n  \"rules\": {\n    \"items\": {\n      \".read\": true,\n      \".write\": \"auth != null && auth.uid === 'EgUbpmWOdHYaLpBdBmj3THhsh6B2'\"\n    },\n    \"stats\": {\n      \".read\": true,\n      \"$id\": {\n        \"downloads\": {\n          \".validate\": \"newData.isNumber() && newData.val() >= 0\"\n        },\n        \"last\": {\n          \".validate\": \"newData.isNumber()\"\n        },\n        \"$other\": {\n          \".validate\": false\n        }\n      },\n      \".write\": \"auth != null && auth.uid === 'EgUbpmWOdHYaLpBdBmj3THhsh6B2'\"\n    },\n    \"settings\": {\n      \".read\": true,\n      \".write\": \"auth != null && auth.uid === 'EgUbpmWOdHYaLpBdBmj3THhsh6B2'\"\n    },\n    \"testBank\": {\n      \".read\": \"auth != null\",\n      \".write\": \"auth != null && auth.uid === 'EgUbpmWOdHYaLpBdBmj3THhsh6B2'\"\n    },\n    \"testConfig\": {\n      \".read\": \"auth != null\",\n      \".write\": \"auth != null && auth.uid === 'EgUbpmWOdHYaLpBdBmj3THhsh6B2'\"\n    },\n    \"testBlocked\": {\n      \".read\": \"auth != null\",\n      \".write\": \"auth != null && auth.uid === 'EgUbpmWOdHYaLpBdBmj3THhsh6B2'\",\n      \"$id\": {\n        \".validate\": \"newData.hasChildren(['name','cls','at'])\",\n        \"name\": {\n          \".validate\": \"newData.isString() && newData.val().length <= 60\"\n        },\n        \"cls\": {\n          \".validate\": \"newData.isString() && newData.val().length <= 4\"\n        },\n        \"at\": {\n          \".validate\": \"newData.isNumber()\"\n        }\n      }\n    },\n    \"testRewardCfg\": {\n      \".read\": \"auth != null\",\n      \".write\": \"auth != null && auth.uid === 'EgUbpmWOdHYaLpBdBmj3THhsh6B2'\"\n    },\n    \"testPaid\": {\n      \".read\": \"auth != null\",\n      \".write\": \"auth != null && auth.uid === 'EgUbpmWOdHYaLpBdBmj3THhsh6B2'\"\n    },\n    \"testQuestions\": {\n      \".read\": \"auth != null\",\n      \".write\": \"auth != null && auth.uid === 'EgUbpmWOdHYaLpBdBmj3THhsh6B2'\"\n    },\n    \"testStudents\": {\n      \".read\": \"auth != null\",\n      \".write\": \"auth != null && auth.uid === 'EgUbpmWOdHYaLpBdBmj3THhsh6B2'\",\n      \"$id\": {\n        \".write\": \"auth != null && (newData.exists() || auth != null && auth.uid === 'EgUbpmWOdHYaLpBdBmj3THhsh6B2')\",\n        \".validate\": \"newData.hasChildren(['name','cls','createdAt'])\",\n        \"name\": {\n          \".validate\": \"newData.isString() && newData.val().length >= 2 && newData.val().length <= 60\"\n        },\n        \"cls\": {\n          \".validate\": \"newData.isString() && newData.val().length <= 4\"\n        },\n        \"uid\": {\n          \".validate\": \"newData.isString() && newData.val().length >= 4 && newData.val().length <= 20\"\n        },\n        \"createdAt\": {\n          \".validate\": \"newData.isNumber()\"\n        },\n        \"updatedAt\": {\n          \".validate\": \"newData.isNumber()\"\n        },\n        \"photo\": {\n          \".validate\": \"newData.isString() && newData.val().length < 20000 && newData.val().beginsWith('data:image/')\"\n        },\n        \"$other\": {\n          \".validate\": false\n        }\n      }\n    },\n    \"testNames\": {\n      \".read\": \"auth != null\",\n      \".write\": \"auth != null && auth.uid === 'EgUbpmWOdHYaLpBdBmj3THhsh6B2'\",\n      \"$k\": {\n        \".write\": \"auth != null\",\n        \".validate\": \"newData.hasChildren(['sid','at'])\",\n        \"sid\": {\n          \".validate\": \"newData.isString() && newData.val().length >= 3 && newData.val().length <= 40\"\n        },\n        \"uid\": {\n          \".validate\": \"newData.isString() && newData.val().length <= 20\"\n        },\n        \"at\": {\n          \".validate\": \"newData.isNumber()\"\n        },\n        \"$other\": {\n          \".validate\": false\n        }\n      }\n    },\n    \"testResults\": {\n      \".read\": \"auth != null\",\n      \".write\": \"auth != null && auth.uid === 'EgUbpmWOdHYaLpBdBmj3THhsh6B2'\",\n      \"$id\": {\n        \".write\": \"auth != null && !data.exists()\",\n        \".validate\": \"newData.hasChildren(['name','cls','subject','subjectKey','medium','score','total','timeMs','createdAt'])\",\n        \"name\": {\n          \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 60\"\n        },\n        \"cls\": {\n          \".validate\": \"newData.isString() && newData.val().length <= 4\"\n        },\n        \"subject\": {\n          \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n        },\n        \"subjectKey\": {\n          \".validate\": \"newData.isString() && newData.val().length <= 40\"\n        },\n        \"medium\": {\n          \".validate\": \"newData.val() == 'en' || newData.val() == 'hi'\"\n        },\n        \"score\": {\n          \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= newData.parent().child('total').val()\"\n        },\n        \"right\": {\n          \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 100\"\n        },\n        \"wrong\": {\n          \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 100\"\n        },\n        \"neg\": {\n          \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 5\"\n        },\n        \"total\": {\n          \".validate\": \"newData.isNumber() && newData.val() >= 1 && newData.val() <= 100\"\n        },\n        \"timeMs\": {\n          \".validate\": \"newData.isNumber() && newData.val() >= 1000 && newData.val() <= 86400000\"\n        },\n        \"leaves\": {\n          \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 100\"\n        },\n        \"createdAt\": {\n          \".validate\": \"newData.isNumber()\"\n        },\n        \"$other\": {\n          \".validate\": false\n        }\n      }\n    },\n    \"testToppers\": {\n      \".read\": \"auth != null\",\n      \".write\": \"auth != null && auth.uid === 'EgUbpmWOdHYaLpBdBmj3THhsh6B2'\",\n      \"$sub\": {\n        \".validate\": \"($sub == 'Maths' || $sub == 'Science' || $sub == 'English' || $sub == 'Hindi') && newData.hasChildren(['name','cls','score','total'])\",\n        \"name\": {\n          \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 60\"\n        },\n        \"cls\": {\n          \".validate\": \"newData.isString() && newData.val().length <= 4\"\n        },\n        \"subject\": {\n          \".validate\": \"newData.isString() && newData.val().length <= 20\"\n        },\n        \"score\": {\n          \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= newData.parent().child('total').val()\"\n        },\n        \"total\": {\n          \".validate\": \"newData.isNumber() && newData.val() >= 1 && newData.val() <= 100\"\n        },\n        \"timeMs\": {\n          \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 86400000\"\n        },\n        \"createdAt\": {\n          \".validate\": \"newData.isNumber()\"\n        },\n        \"$other\": {\n          \".validate\": false\n        }\n      }\n    },\n    \"testTaken\": {\n      \".read\": \"auth != null\",\n      \".write\": \"auth != null && auth.uid === 'EgUbpmWOdHYaLpBdBmj3THhsh6B2'\"\n    },\n    \"testLive\": {\n      \".read\": \"auth != null\",\n      \".write\": \"auth != null && auth.uid === 'EgUbpmWOdHYaLpBdBmj3THhsh6B2'\",\n      \"$id\": {\n        \".write\": \"auth != null\",\n        \".validate\": \"newData.hasChildren(['name','cls','subject','startedAt'])\",\n        \"name\": {\n          \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 60\"\n        },\n        \"cls\": {\n          \".validate\": \"newData.isString() && newData.val().length <= 4\"\n        },\n        \"subject\": {\n          \".validate\": \"newData.isString() && newData.val().length <= 20\"\n        },\n        \"startedAt\": {\n          \".validate\": \"newData.isNumber()\"\n        },\n        \"ts\": {\n          \".validate\": \"newData.isNumber()\"\n        },\n        \"$other\": {\n          \".validate\": false\n        }\n      }\n    },\n    \"testQ\": {\n      \".read\": \"auth != null\",\n      \".write\": \"auth != null\"\n    },\n    \"testGames\": {\n      \".read\": \"auth != null\",\n      \".write\": \"auth != null && auth.uid === 'EgUbpmWOdHYaLpBdBmj3THhsh6B2'\",\n      \"$id\": {\n        \".write\": \"auth != null\",\n        \".validate\": \"newData.hasChildren(['xId','xName','oId','oName','board','turn','status','createdAt'])\",\n        \"xId\": {\n          \".validate\": \"newData.isString() && newData.val().length >= 3 && newData.val().length <= 40\"\n        },\n        \"oId\": {\n          \".validate\": \"newData.isString() && newData.val().length >= 3 && newData.val().length <= 40\"\n        },\n        \"xName\": {\n          \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 60\"\n        },\n        \"oName\": {\n          \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 60\"\n        },\n        \"board\": {\n          \".validate\": \"newData.isString() && newData.val().matches(/^[XO_]{9}$/)\"\n        },\n        \"turn\": {\n          \".validate\": \"newData.val() == 'x' || newData.val() == 'o'\"\n        }\n      }\n    },\n    \"testGameWins\": {\n      \".read\": \"auth != null\",\n      \".write\": \"auth != null && auth.uid === 'EgUbpmWOdHYaLpBdBmj3THhsh6B2'\",\n      \"$k\": {\n        \".write\": \"auth != null\",\n        \".validate\": \"newData.hasChildren(['name','cls','w'])\",\n        \"name\": {\n          \".validate\": \"newData.isString() && newData.val().length <= 60\"\n        },\n        \"cls\": {\n          \".validate\": \"newData.isString() && newData.val().length <= 4\"\n        },\n        \"w\": {\n          \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000\"\n        }\n      }\n    },\n    \"testReports\": {\n      \".read\": \"auth != null && auth.uid === 'EgUbpmWOdHYaLpBdBmj3THhsh6B2'\",\n      \".write\": \"auth != null && auth.uid === 'EgUbpmWOdHYaLpBdBmj3THhsh6B2'\",\n      \"$id\": {\n        \".write\": \"auth != null && !data.exists()\",\n        \"msg\": {\n          \".validate\": \"newData.isString() && newData.val().length <= 600\"\n        },\n        \"name\": {\n          \".validate\": \"newData.isString() && newData.val().length <= 60\"\n        },\n        \"cls\": {\n          \".validate\": \"newData.isString() && newData.val().length <= 4\"\n        }\n      }\n    },\n    \"testReplies\": {\n      \".read\": \"auth != null\",\n      \".write\": \"auth != null && auth.uid === 'EgUbpmWOdHYaLpBdBmj3THhsh6B2'\",\n      \"$id\": {\n        \"$uid\": {\n          \".write\": \"auth != null && !data.exists()\",\n          \"t\": {\n            \".validate\": \"newData.isString() && newData.val().length <= 1000\"\n          }\n        }\n      }\n    },\n    \"testPushTokens\": {\n      \".read\": \"auth != null && auth.uid === 'EgUbpmWOdHYaLpBdBmj3THhsh6B2'\",\n      \".write\": \"auth != null && auth.uid === 'EgUbpmWOdHYaLpBdBmj3THhsh6B2'\",\n      \"$t\": {\n        \".write\": \"auth != null\"\n      }\n    },\n    \"testUpi\": {\n      \".read\": \"auth != null && auth.uid === 'EgUbpmWOdHYaLpBdBmj3THhsh6B2'\",\n      \".write\": \"auth != null && auth.uid === 'EgUbpmWOdHYaLpBdBmj3THhsh6B2'\",\n      \"$k\": {\n        \".write\": \"auth != null\"\n      }\n    },\n    \"testAnnounce\": {\n      \".read\": \"auth != null\",\n      \".write\": \"auth != null && auth.uid === 'EgUbpmWOdHYaLpBdBmj3THhsh6B2'\",\n      \"$id\": {\n        \".write\": \"auth != null && !data.exists() && newData.exists()\",\n        \"title\": {\n          \".validate\": \"newData.isString() && newData.val().length <= 120\"\n        },\n        \"body\": {\n          \".validate\": \"newData.isString() && newData.val().length <= 600\"\n        },\n        \"createdAt\": {\n          \".validate\": \"newData.isNumber()\"\n        }\n      }\n    },\n    \"testBotMeta\": {\n      \".read\": \"auth != null\",\n      \".write\": \"auth != null && auth.uid === 'EgUbpmWOdHYaLpBdBmj3THhsh6B2'\",\n      \"visitors\": {\n        \"$id\": {\n          \".write\": \"auth != null\"\n        }\n      },\n      \"visits\": {\n        \".write\": \"auth != null\"\n      },\n      \"cmdDone\": {\n        \"$u\": {\n          \".write\": \"auth != null\"\n        }\n      },\n      \"cmdLease\": {\n        \".write\": \"auth != null\"\n      },\n      \"summaryDate\": {\n        \".write\": \"auth != null\"\n      },\n      \"weeklyDate\": {\n        \".write\": \"auth != null\"\n      }\n    },\n    \"testVillage\": {\n      \".read\": \"auth != null && auth.uid === 'EgUbpmWOdHYaLpBdBmj3THhsh6B2'\",\n      \".write\": \"auth != null && auth.uid === 'EgUbpmWOdHYaLpBdBmj3THhsh6B2'\",\n      \"$id\": {\n        \".write\": \"auth != null && !data.exists() && newData.exists()\",\n        \".validate\": \"newData.hasChildren(['v','at'])\",\n        \"v\": {\n          \".validate\": \"newData.isString() && newData.val().length >= 2 && newData.val().length <= 40\"\n        },\n        \"name\": {\n          \".validate\": \"newData.isString() && newData.val().length <= 60\"\n        },\n        \"cls\": {\n          \".validate\": \"newData.isString() && newData.val().length <= 4\"\n        },\n        \"at\": {\n          \".validate\": \"newData.isNumber()\"\n        },\n        \"$other\": {\n          \".validate\": false\n        }\n      }\n    }\n  }\n}";let FULL_Q=FULL_Q0;
+
+const _norm=t=>{try{return JSON.stringify(JSON.parse(t))}catch(e){return null}};
+const _hash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return String(h)};
+const lsg=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lss=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
+const rulesPending=()=>!!lsg("amrit_rules_site")&&lsg("amrit_rules_site")!==lsg("amrit_rules_pushed_site");
+async function rulesCheck(manual){
+  try{
+    const r=await fetch(new URL("firebase-rules.json",location.href).href+"?t="+Date.now(),{cache:"no-store"});
+    if(!r.ok){if(manual)toast("Site par firebase-rules.json nahi mili (index.html ke saath upload karo)");return false}
+    const n=_norm(await r.text());if(!n||!JSON.parse(n).rules){if(manual)toast("firebase-rules.json sahi nahi hai");return false}
+    const h=_hash(n);
+    if(manual||lsg("amrit_rules_site")!==h){lss("amrit_rules_draft",JSON.stringify(JSON.parse(n),null,2));lss("amrit_rules_site",h)}
+    if(rulesPending()&&!manual)toast("🔴 Website ke naye rules mile — Settings me ⚡ Auto update dabao");
+    return true;
+  }catch(e){if(manual)toast("Rules file nahi mili");return false}
+}
+const hashPin=s=>{let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return String(4294967296*(2097151&h2)+(h1>>>0))};
+let toastT;const toast=m=>{const t=$("toast");t.textContent=m;t.classList.remove("hidden");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.add("hidden"),2400)};
+const dl=(name,text,type)=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()};
+const stamp=()=>new Date().toISOString().slice(0,16).replace(/[:T]/g,"-");
+const pickFile=(accept)=>new Promise(res=>{const i=document.createElement("input");i.type="file";i.accept=accept;i.onchange=()=>res(i.files[0]||null);i.oncancel=()=>res(null);i.click()});
+
+// ---------- Telegram ----------
+const tgx=v=>String(v==null?"":v).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const tgNow=()=>new Date().toLocaleString("en-IN",{timeZone:"Asia/Kolkata",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
+const tgSend=t=>{try{return fetch("https://api.telegram.org/bot"+TG_TOKEN+"/sendMessage",{method:"POST",body:new URLSearchParams({chat_id:TG_CHAT,text:String(t).slice(0,4000),parse_mode:"HTML",disable_web_page_preview:"true",reply_markup:'{"keyboard":[["\ud83d\udc41 Visitors","\ud83d\udcca Summary"],["\ud83d\udfe2 Live abhi","\ud83c\udfc6 Toppers"]],"resize_keyboard":true,"is_persistent":true}'}),keepalive:true}).then(r=>r.json()).catch(e=>({ok:false,description:"Network error: "+((e&&e.message)||e)}))}catch(e){return Promise.resolve({ok:false,description:String(e)})}};
+const tgText=t=>tgSend(t).then(j=>!!(j&&j.ok));
+const S={tab:"dash",res:[],stu:[],liveRaw:[],games:{},ann:[],rpt:[],rps:{},paid:{},upi:{},cfg:{classAmt:15,topAmt:50,minClasses:1,holdDays:2},conf:{},vis:{},off:0,rdraft:{},rhOpen:false,sel:new Set(),sq:"",scls:"",sv:"list",slim:60,f:{cls:"",sub:"",q:"",flag:false,sort:"new",lim:50},bank:{cls:"",data:null,sub:null,loading:false,mode:"ed"},log:[],vil:{}};
+try{S.log=JSON.parse(localStorage.getItem("adm_log")||"[]")}catch(e){}
+const logA=t=>{S.log.unshift({t:String(t).replace(/<[^>]+>/g,"").slice(0,160),at:Date.now()});S.log=S.log.slice(0,80);try{localStorage.setItem("adm_log",JSON.stringify(S.log))}catch(e){}};
+const tg=t=>{logA(t);try{tgText("\u{1F6E0} <b>Admin</b> \u00B7 "+tgNow()+"\n"+t)}catch(e){}};
+const descPath=p=>{const m=/^(testResults|testStudents)\/(.+)$/.exec(p);if(!m)return tgx(p);const o=(m[1]==="testResults"?S.res:S.stu).find(x=>x.id===m[2]);return o?tgx(o.name)+" \u00B7 "+tgx(clsL(o.cls))+(o.subject?" \u00B7 "+tgx(o.subject)+" "+o.score+"/"+o.total:""):tgx(p)};
+
+const vlg=id=>{const o=(S.vil||{})[id];return o&&o.v?String(o.v):""};
+const THEMES_A=[["sunrise", "🌅 Sunrise", "#f97316", "#c2410c"], ["ocean", "🌊 Ocean", "#0ea5e9", "#0369a1"], ["forest", "🌿 Forest", "#16a34a", "#166534"], ["royal", "👑 Royal", "#7c3aed", "#5b21b6"], ["rose", "🌹 Rose", "#e11d48", "#9f1239"], ["night", "🌙 Night", "#6366f1", "#0f172a"], ["gold", "🥇 Gold", "#d97706", "#92400e"]];
+const NOTIFS_A=[["classic","Classic (rangeen bar)"],["glass","Glass (shishe jaisa)"],["card","Card (safed + rang ki patti)"],["neon","Neon (dark + glow)"]];
+const FONTS=["Poppins", "Inter", "Roboto", "Nunito", "Lato", "Montserrat", "Mukta", "Hind", "Baloo 2", "Noto Sans Devanagari"];
+function visStats(){const v=S.vis||{},D=v.d||{},n=x=>Number(x)||0,T=D[istDay()]||{},Y=D[istDay(Date.now()-864e5)]||{};let w=0,wo=0;for(let i=0;i<7;i++){const d=D[istDay(Date.now()-i*864e5)]||{};w+=n(d.u);wo+=n(d.o)}return{tu:n(T.u),to:n(T.o),yu:n(Y.u),yo:n(Y.o),w,wo,u:n(v.u),o:n(v.o)}}
+const visText=()=>{const s=visStats();return "\u{1F441} <b>Website visitors</b>\n\u{1F4C5} Aaj: <b>"+s.tu+"</b> log ("+s.to+" baar)\n\u{1F553} Kal: <b>"+s.yu+"</b> log ("+s.yo+" baar)\n\u{1F5D3} 7 din: <b>"+s.w+"</b> log-din\n\u{1F465} Total: <b>"+s.u+"</b> alag log \u00B7 "+s.o+" baar open\n\u{1F552} "+tgNow()};
+function tgSummary(){
+  const sod=Math.floor((Date.now()+19800000)/864e5)*864e5-19800000,R=S.res,T=R.filter(r=>r.createdAt>=sod),av=a=>a.length?Math.round(a.reduce((s,r)=>s+pct(r),0)/a.length):0,tops=classTopsA().filter(o=>o.r);
+  return tgText("\u{1F4CA} <b>Aaj ka summary</b>\n\u{1F4DD} Aaj ke tests: <b>"+T.length+"</b>\n\u{1F465} Aaj ke students: <b>"+new Set(T.map(r=>nk2(r.name)+"|"+r.cls)).size+"</b>\n\u{1F4C8} Average: <b>"+av(T)+"%</b>\n\u{1F6A9} Flagged: <b>"+T.filter(r=>(r.leaves||0)>=3).length+"</b>\n\u{1F4DA} Total tests: <b>"+R.length+"</b> \u00B7 Students: <b>"+S.stu.length+"</b>\n\u{1F3C6} Toppers: <b>"+(tops.length?tops.map(o=>tgx(o.r.name)+" ("+tgx(clsL(o.c))+")").join(", "):"koi nahi")+"</b>\n\n"+visText())
+}
+
+// ---------- data ----------
+let started=false;
+function liveList(){const n=Date.now()+(S.off||0);return S.liveRaw.filter(x=>x&&x.name&&n-(x.ts||x.startedAt||0)<75e3)}
+function start(){try{rulesCheck()}catch(e){}
+  if(started)return;started=true;
+  onValue(query(ref(db,"testResults"),orderByKey(),limitToLast(2000)),sn=>{S.res=[];sn.forEach(c=>{const v=c.val()||{};if(!OLDC(v.cls))S.res.push({id:c.key,...v})});S.res.reverse();paint()},e=>toast("Results: "+e.code));
+  onValue(query(ref(db,"testStudents"),orderByKey(),limitToLast(2000)),sn=>{S.stu=[];sn.forEach(c=>{const v=c.val()||{};if(!OLDC(v.cls))S.stu.push({id:c.key,...v})});S.stu.reverse();paint()},()=>{});
+  onValue(ref(db,"testRewardCfg"),sn=>{const v=sn.val()||{},n=(x,d)=>(x!=null&&x!==""&&Number(x)>=0)?Number(x):d;S.cfg={classAmt:n(v.classAmt,15),topAmt:n(v.topAmt,50),minClasses:Math.max(1,n(v.minClasses,1)),holdDays:n(v.holdDays,2)};paint()},()=>{});
+  onValue(ref(db,"testBotMeta/visits"),sn=>{S.vis=sn.val()||{};paint()},()=>{});
+  onValue(ref(db,"testVillage"),sn=>{S.vil=sn.val()||{};paint()},()=>{});
+  onValue(ref(db,"testUpi"),sn=>{S.upi=sn.val()||{};paint()},()=>{});
+  onValue(ref(db,".info/serverTimeOffset"),sn=>{S.off=Number(sn.val())||0},()=>{});
+  onValue(ref(db,"testLive"),sn=>{S.liveRaw=[];sn.forEach(c=>{const v=c.val()||{};if(!OLDC(v.cls))S.liveRaw.push({id:c.key,...v})});paint()},()=>{});
+  onValue(ref(db,"testConfig"),sn=>{S.conf=sn.val()||{};{const q=Math.round(Number(S.conf.qCount));FULL_Q=q>=5&&q<=100?q:FULL_Q0}if(S.tab==="tool")return;if(S.tab==="ctl"){const a=document.activeElement;if(!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)))render();return}paint()},()=>{});
+  onValue(ref(db,"testBlocked"),sn=>{S.blk=sn.val()||{};if(S.tab==="ctl"){const e=$("blList");if(e)e.innerHTML=blRows()}},()=>{});
+  onValue(ref(db,"testPaid"),sn=>{S.paid=sn.val()||{};paint()},()=>{});
+  onValue(ref(db,"testGames"),sn=>{S.games=sn.val()||{};paint()},()=>{});
+  onValue(query(ref(db,"testAnnounce"),orderByKey(),limitToLast(30)),sn=>{S.ann=[];sn.forEach(c=>{S.ann.push({id:c.key,...c.val()})});S.ann.reverse();paint()},()=>{});
+  onValue(query(ref(db,"testReports"),orderByKey(),limitToLast(100)),sn=>{S.rpt=[];sn.forEach(c=>{S.rpt.push({id:c.key,...c.val()})});S.rpt.reverse();S.rpt.forEach(listenRp);paint()},e=>toast("Messages: "+e.code));
+  setInterval(()=>{if(S.tab==="play")paint();$("liveTop").textContent="🟢 "+liveList().filter(x=>x.subject!=="Online").length+" in test · "+liveList().length+" online"},10000);
+  setInterval(()=>{$("clock").textContent=new Date().toLocaleString("en-IN",{weekday:"short",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})},15000);
+  setInterval(tgDaily,60000);setTimeout(tgDaily,15000);setInterval(tgWeekly,60000);setTimeout(tgWeekly,20000);
+  try{if(!sessionStorage.getItem("tgOpen")){sessionStorage.setItem("tgOpen","1");tg("🔓 Admin Command Center khola gaya")}}catch(e){}
+  render();
+}
+const _rpL=new Set();
+function listenRp(r){if(_rpL.has(r.id))return;_rpL.add(r.id);onValue(ref(db,"testReplies/"+r.id),sn=>{const v=sn.val()||{};S.rps[r.id]=Object.entries(v).map(([k,x])=>({k,...x})).sort((p,q)=>(p.at||0)-(q.at||0));paint()},()=>{})}
+function tgDaily(){
+  if(S.conf.tgDaily===false)return;
+  try{const ist=new Date(Date.now()+19800000);if(ist.getUTCHours()<TG_SUM_HOUR||!S.res.length)return;
+    const day=ist.toISOString().slice(0,10),lk="tg_sum_"+day;try{if(localStorage.getItem(lk))return}catch(e){}
+    const done=()=>{try{localStorage.setItem(lk,"1")}catch(e){}};
+    runTransaction(ref(db,"testBotMeta/summaryDate"),cur=>cur===day?undefined:day).then(r=>{done();if(r.committed)tgSummary()}).catch(()=>{done();tgSummary()});
+  }catch(e){}
+}
+
+// ---------- toppers / rewards ----------
+const holdMs=()=>(S.cfg.holdDays||0)*864e5,holdLeft=r=>Math.max(0,(r&&r.createdAt?r.createdAt:Date.now())+holdMs()-Date.now());
+function fullTop(c){
+  const names={};S.res.forEach(r=>{if(String(r.cls)===String(c))names[nk2(r.name)]=r.name});let best=null;
+  Object.keys(names).forEach(k=>{const subs={};
+    S.res.forEach(r=>{if(String(r.cls)!==String(c)||nk2(r.name)!==k||!SUBS.includes(r.subject)||!(Number(r.total)>=FULL_Q)||Number(r.score)!==Number(r.total))return;const o=subs[r.subject];if(!o||(r.timeMs||1e12)<(o.timeMs||1e12))subs[r.subject]=r});
+    if(!SUBS.every(x=>subs[x]))return;
+    const timeMs=SUBS.reduce((s,x)=>s+(subs[x].timeMs||0),0),done=Math.max(...SUBS.map(x=>subs[x].createdAt||0));
+    if(!best||timeMs<best.timeMs||(timeMs===best.timeMs&&done<best.done))best={name:names[k],subs,timeMs,done}});
+  return best;
+}
+const classTopsA=()=>CLASSES.map(c=>{const o=fullTop(c);return{c,r:o?{name:o.name,cls:c,subject:"All 4",score:SUBS.length*FULL_Q,total:SUBS.length*FULL_Q,timeMs:o.timeMs,createdAt:o.done,full:true}:null}});
+function winners(){
+  const cf=S.cfg,CT=classTopsA().filter(o=>o.r),per={},out=[];
+  CT.forEach(o=>{const k=nk2(o.r.name);(per[k]=per[k]||{name:o.r.name,classes:[]}).classes.push(o.c)});
+  const best=Object.values(per).sort((a,b)=>b.classes.length-a.classes.length)[0],W=best&&best.classes.length>=cf.minClasses?best:null;
+  if(W){const r=CT.find(o=>nk2(o.r.name)===nk2(W.name)&&W.classes.includes(o.c)).r;out.push({tag:"🥇 All-time topper ("+W.classes.length+" class)",amt:cf.topAmt,r:{...r,name:W.name,cls:W.classes[0]},classes:W.classes,left:Math.max(...W.classes.map(c=>holdLeft(CT.find(o=>o.c===c).r)))})}else out.push({none:true});
+  CT.forEach(o=>{if(!(W&&nk2(o.r.name)===nk2(W.name)&&W.classes.includes(o.c)))out.push({tag:"🏆 "+clsL(o.c)+" topper",amt:cf.classAmt,r:o.r,left:holdLeft(o.r)})});
+  return out;
+}
+function groups(cls){
+  const gm=new Map();S.res.filter(r=>Number(r.total)>0&&(!cls||String(r.cls)===cls)).forEach(r=>{const k=nk2(r.name)+"|"+r.cls;let g=gm.get(k);if(!g){g={name:r.name,cls:r.cls,by:{},createdAt:0};gm.set(k,g)}g.createdAt=Math.max(g.createdAt,r.createdAt||0);const sk=r.subject||"?",b=g.by[sk];if(!b||pct(r)>pct(b)||(pct(r)===pct(b)&&(r.timeMs||1e12)<(b.timeMs||1e12)))g.by[sk]=r});
+  return [...gm.values()].map(g=>{const a=Object.values(g.by);g.score=a.reduce((s,r)=>s+r.score,0);g.total=a.reduce((s,r)=>s+r.total,0);g.timeMs=a.reduce((s,r)=>s+(r.timeMs||0),0);g.n=a.length;return g}).sort((a,b)=>(b.score-a.score)||((a.timeMs||1e12)-(b.timeMs||1e12))||(a.createdAt-b.createdAt));
+}
+
+// ---------- shell ----------
+const NAV=[["dash","📊","Overview"],["res","📝","Results"],["stu","👥","Students"],["top","🏆","Rewards"],["bank","📚","Questions"],["msg","💬","Inbox"],["ann","📢","Notify"],["play","🎮","Live"],["ctl","🎛","Controls"],["tool","🧰","Tools"],["dng","⚠️","Danger"]];
+const pendMsgs=()=>S.rpt.filter(r=>!(S.rps[r.id]||[]).length).length;
+function drawTabs(){const p=pendMsgs();$("tabs").innerHTML=NAV.map(n=>`<button data-a="tab" data-t="${n[0]}" class="tab ${S.tab===n[0]?"on":""}"><span>${n[1]}</span>${n[2]}${n[0]==="msg"&&p?`<i>${p}</i>`:""}</button>`).join("")}
+function paint(){
+  if(!started)return;drawTabs();$("liveTop").textContent="🟢 "+liveList().filter(x=>x.subject!=="Online").length+" in test · "+liveList().length+" online";
+  const a=document.activeElement,typing=a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
+  if(S.tab==="res"&&$("rl"))return drawRes();
+  if(S.tab==="stu"&&$("sl"))return drawStu();
+  if(["bank","tool","ctl","dng"].includes(S.tab)||typing)return;
+  render();
+}
+function render(){
+  $("ttl").textContent=(NAV.find(n=>n[0]===S.tab)||[])[2];drawTabs();
+  const v={dash:vDash,res:vRes,stu:vStu,top:vTop,bank:vBank,msg:vMsg,ann:vAnn,play:vPlay,tool:vTool,ctl:()=>vCtl()+vCtl2(),dng:vDng}[S.tab]();
+  const fresh=S._lt!==S.tab;S._lt=S.tab;
+  $("main").innerHTML=`<div class="${fresh?"up":""}">${v}</div>`;
+  if(S.tab==="res")drawRes();if(S.tab==="stu")drawStu();
+  if(S.tab==="bank"){if(S.bank.mode==="csv")bindCsv();else if(!S.bank.data&&S.bank.cls&&!S.bank.loading)loadBank(S.bank.cls)}
+}
+function sheet(html){
+  const old=$("sheet");if(old)old.remove();
+  const o=document.createElement("div");o.id="sheet";o.className="fixed inset-0 z-[300] flex items-end sm:items-center justify-center bg-black/65 backdrop-blur-sm";
+  o.innerHTML=`<div class="pn w-full max-w-lg max-h-[92vh] overflow-y-auto p-5 up" style="border-radius:26px 26px 0 0">${html}</div>`;
+  o.onclick=e=>{if(e.target===o)o.remove()};document.body.appendChild(o);return o;
+}
+const av=(s,n,cls="")=>s&&s.photo?`<img src="${esc(s.photo)}" data-a="ph" data-id="${esc(s.id)}" class="av ${cls}" style="cursor:zoom-in">`:`<div class="av ${cls}">${esc((n||"?")[0].toUpperCase())}</div>`;
+const stuMap=()=>new Map(S.stu.map(s=>[nk2(s.name)+"|"+s.cls,s]));
+function openPh(id){
+  const st=S.stu.find(x=>x.id===id);if(!st||!st.photo)return;
+  const n=Math.max(1,S.res.filter(r=>nk2(r.name)===nk2(st.name)&&r.cls===st.cls).length);
+  const o=sheet(`<div class="text-center"><img src="${esc(st.photo)}" class="mx-auto rounded-3xl object-cover" style="width:min(80vw,320px);aspect-ratio:1"><div class="mt-3 text-lg font-extrabold">${esc(st.name)}</div><div class="text-xs mu">${esc(clsL(st.cls))} · ${n} tests · joined ${fdt(st.createdAt)}</div><div class="flex gap-2 justify-center mt-3"><a href="${esc(st.photo)}" download="${esc(String(st.name).replace(/[^\w]+/g,"_"))}.jpg" class="btn">⬇ Download</a><button class="btn2" data-a="closeSheet">Close</button></div></div>`);
+}
+
+// ---------- OVERVIEW ----------
+function tile(i,n,l,c="text-white"){return `<div class="pn kpi"><div class="text-lg">${i}</div><b class="${c}">${n}</b><span>${l}</span></div>`}
+function vDash(){
+  const day=864e5,sod=new Date().setHours(0,0,0,0),R=S.res,vs=visStats();
+  const today=R.filter(r=>r.createdAt>=sod).length,avg=R.length?Math.round(R.reduce((a,r)=>a+pct(r),0)/R.length):0,flag=R.filter(r=>(r.leaves||0)>=3).length;
+  const days=[...Array(7)].map((_,i)=>{const s=sod-(6-i)*day;return{l:new Date(s).toLocaleDateString("en-IN",{weekday:"short"}),n:R.filter(r=>r.createdAt>=s&&r.createdAt<s+day).length,v:Number(((S.vis.d||{})[istDay(s+43200000)]||{}).u)||0}});
+  const mx=Math.max(1,...days.map(d=>d.n)),mv=Math.max(1,...days.map(d=>d.v));
+  const hrs=Array(24).fill(0);R.filter(r=>r.createdAt>Date.now()-14*day).forEach(r=>{hrs[new Date(r.createdAt).getHours()]++});const mh=Math.max(1,...hrs);
+  const bySub={};R.forEach(r=>{const k=r.subject||"?";bySub[k]=bySub[k]||{n:0,s:0,t:0};bySub[k].n++;bySub[k].s+=pct(r);bySub[k].t+=r.timeMs||0});
+  const byCls={};R.forEach(r=>{const k=r.cls;byCls[k]=byCls[k]||{n:0,s:0,u:new Set()};byCls[k].n++;byCls[k].s+=pct(r);byCls[k].u.add(nk2(r.name))});
+  const L=liveList(),inTest=L.filter(x=>x.subject!=="Online").length,top=groups("").slice(0,5);
+  return `<div class="grid grid-cols-2 sm:grid-cols-4 gap-3">${tile("📝",R.length,"Total tests")}${tile("👥",S.stu.length,"Registered students")}${tile("📈",avg+"%","Average score")}${tile("📅",today,"Tests today","text-cyan-300")}${tile("🟢",inTest+" / "+L.length,"In test / online","text-emerald-300")}${tile("🚩",flag,"Flagged (3+ leaves)",flag?"text-rose-400":"text-white")}${tile("💬",pendMsgs(),"Replies pending",pendMsgs()?"text-amber-300":"text-white")}${tile("👁",vs.tu,"Visitors today ("+vs.u+" total)","text-indigo-300")}</div>
+  <div class="grid sm:grid-cols-2 gap-3 mt-4"><div class="pn p-4"><div class="sec !mt-0">Tests · last 7 days</div><div class="flex items-end gap-2 h-28">${days.map((d,i)=>`<div class="flex-1 flex flex-col items-center justify-end h-full"><div class="text-[.62rem] font-bold text-cyan-300">${d.n}</div><div class="gr w-full rounded-t-md" style="height:${Math.max(4,d.n/mx*100)}%;background:linear-gradient(#22d3ee,#6366f1);animation-delay:${i*60}ms"></div><div class="text-[.58rem] mu mt-1">${d.l}</div></div>`).join("")}</div></div>
+  <div class="pn p-4"><div class="sec !mt-0">Visitors · last 7 days</div><div class="flex items-end gap-2 h-28">${days.map((d,i)=>`<div class="flex-1 flex flex-col items-center justify-end h-full"><div class="text-[.62rem] font-bold text-indigo-300">${d.v}</div><div class="gr w-full rounded-t-md" style="height:${Math.max(4,d.v/mv*100)}%;background:linear-gradient(#a78bfa,#6366f1);animation-delay:${i*60}ms"></div><div class="text-[.58rem] mu mt-1">${d.l}</div></div>`).join("")}</div></div></div>
+  <div class="pn p-4 mt-3"><div class="sec !mt-0">Busy hours (last 14 days)</div><div class="flex items-end gap-[3px] h-16">${hrs.map((n,h)=>`<div class="flex-1 rounded-t gr" title="${h}:00 · ${n}" style="height:${Math.max(3,n/mh*100)}%;background:${n===mh&&n?"#fbbf24":"#4f46e5"}"></div>`).join("")}</div><div class="flex justify-between text-[.58rem] mu mt-1"><span>12am</span><span>6am</span><span>12pm</span><span>6pm</span><span>11pm</span></div></div>
+  <div class="grid sm:grid-cols-2 gap-3 mt-3"><div class="pn p-4"><div class="sec !mt-0">By subject</div>${Object.keys(bySub).length?Object.entries(bySub).sort((a,b)=>b[1].n-a[1].n).map(([k,v])=>`<div class="flex justify-between text-xs py-1.5 border-t border-white/5 first:border-0"><b>${esc(k)}</b><span class="mu">${v.n} tests · avg ${Math.round(v.s/v.n)}% · ${ftm(v.t/v.n)}</span></div>`).join(""):'<div class="text-xs mu">No data</div>'}</div>
+  <div class="pn p-4"><div class="sec !mt-0">By class</div>${Object.keys(byCls).length?Object.entries(byCls).sort((a,b)=>Number(a[0])-Number(b[0])).map(([k,v])=>`<div class="flex justify-between text-xs py-1.5 border-t border-white/5 first:border-0"><b>${esc(clsL(k))}</b><span class="mu">${v.u.size} students · ${v.n} tests · avg ${Math.round(v.s/v.n)}%</span></div>`).join(""):'<div class="text-xs mu">No data</div>'}</div></div>
+  <div class="pn mt-3 overflow-hidden"><div class="px-4 pt-3 sec !mt-0">🏅 Top 5 overall</div>${top.length?top.map((g,i)=>`<div class="row"><b class="w-5 text-center text-amber-300">${i+1}</b><span class="flex-1 min-w-0 truncate text-sm font-semibold">${esc(g.name)} <span class="mu text-xs">· ${esc(clsL(g.cls))}</span></span><b class="text-sm">${g.score}/${g.total}</b><span class="mu text-xs">${ftm(g.timeMs)}</span></div>`).join(""):'<div class="p-4 text-xs mu">No data</div>'}</div>
+  <div class="pn mt-3 overflow-hidden"><div class="px-4 pt-3 sec !mt-0">🕒 Recent results</div>${R.slice(0,6).map(r=>`<div class="row text-xs"><span class="flex-1 min-w-0 truncate"><b>${esc(r.name)}</b> <span class="mu">${esc(clsL(r.cls))} · ${esc(r.subject||"")}</span></span><b>${r.score}/${r.total}</b><span class="mu">${fdt(r.createdAt)}</span></div>`).join("")||'<div class="p-4 text-xs mu">None</div>'}</div>`;
+}
+
+// ---------- RESULTS ----------
+function vRes(){
+  const subs=[...new Set(S.res.map(r=>r.subject).filter(Boolean))];
+  return `<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-2"><select id="fc" class="inp"><option value="">All classes</option>${CLASSES.map(c=>`<option value="${c}" ${S.f.cls===c?"selected":""}>${clsL(c)}</option>`).join("")}</select><select id="fs" class="inp"><option value="">All subjects</option>${subs.map(s=>`<option ${S.f.sub===s?"selected":""}>${esc(s)}</option>`).join("")}</select><select id="fo" class="inp">${[["new","Newest"],["hi","Highest score"],["lo","Lowest score"],["fast","Fastest"],["leaves","Most tab leaves"]].map(o=>`<option value="${o[0]}" ${S.f.sort===o[0]?"selected":""}>${o[1]}</option>`).join("")}</select><label class="inp flex items-center gap-2"><input type="checkbox" id="ff" ${S.f.flag?"checked":""} class="accent-rose-500"> 🚩 Flagged only</label></div>
+  <div class="flex gap-2 mb-3"><input id="fq" class="inp flex-1" placeholder="Search name..." value="${esc(S.f.q)}"><button class="btn2" data-a="csvRes">⬇ CSV</button></div>
+  <div id="bulk" class="flex items-center gap-2 mb-2 text-xs"></div><div id="rl"></div>`;
+}
+const fRes=()=>{let L=S.res.filter(r=>(!S.f.cls||r.cls===S.f.cls)&&(!S.f.sub||r.subject===S.f.sub)&&(!S.f.flag||(r.leaves||0)>=3)&&(!S.f.q||String(r.name).toLowerCase().includes(S.f.q.toLowerCase())));
+  const s=S.f.sort;if(s==="hi")L=L.slice().sort((a,b)=>pct(b)-pct(a));else if(s==="lo")L=L.slice().sort((a,b)=>pct(a)-pct(b));else if(s==="fast")L=L.slice().sort((a,b)=>(a.timeMs||1e12)-(b.timeMs||1e12));else if(s==="leaves")L=L.slice().sort((a,b)=>(b.leaves||0)-(a.leaves||0));return L};
+function updBulk(){const b=$("bulk");if(!b)return;b.innerHTML=`<button class="btn2" data-a="selAll">☑ Select shown</button>${S.sel.size?`<button class="btnr" data-a="delSel">🗑 Delete ${S.sel.size} selected</button><button class="btn2" data-a="selNone">Clear</button>`:""}`}
+function drawRes(){
+  const L=fRes(),sh=L.slice(0,S.f.lim),PH=stuMap();
+  $("rl").innerHTML=`<div class="text-[.7rem] mu mb-2">${L.length} results</div>`+(sh.length?`<div class="pn overflow-hidden">${sh.map(r=>{const p=pct(r),c=p>=75?"text-emerald-400":p>=50?"text-amber-400":"text-rose-400",s=PH.get(nk2(r.name)+"|"+r.cls);
+    return `<div class="row"><input type="checkbox" data-a="selr" data-id="${r.id}" ${S.sel.has(r.id)?"checked":""} class="accent-indigo-500 w-4 h-4 shrink-0">${av(s,r.name)}<div class="flex-1 min-w-0" data-a="stuK" data-k="${esc(nk2(r.name)+"|"+r.cls)}" style="cursor:pointer"><div class="font-semibold text-sm truncate">${esc(r.name)} ${(r.leaves||0)>=3?`<span class="text-[.6rem] px-1.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 font-bold">🚩 ${r.leaves}</span>`:(r.leaves?`<span class="text-[.6rem] mu">⚠${r.leaves}</span>`:"")}</div><div class="text-[.68rem] mu truncate">${esc(clsL(r.cls))} · ${esc(r.subject||"")}${r.medium?" · "+esc(String(r.medium).toUpperCase()):""} ${ftm(r.timeMs)?"· ⏱ "+ftm(r.timeMs):""}</div><div class="text-[.64rem] text-cyan-300">🕒 ${fdt(r.createdAt)}</div></div><div class="text-right"><div class="font-extrabold ${c}">${r.score}<span class="text-xs mu">/${r.total}</span></div><div class="text-[.68rem] font-bold ${c}">${p}%</div></div><button data-a="del" data-p="testResults/${r.id}" class="btnr">🗑</button></div>`}).join("")}</div>`:'<div class="text-center text-sm mu py-10 border border-dashed border-white/10 rounded-2xl">No results</div>')+(L.length>sh.length?`<button data-a="more" class="btn2 w-full mt-3">Show more (${L.length-sh.length})</button>`:"");
+  updBulk();
+}
+function csvRes(){
+  const rows=[["Name","Class","Subject","Score","Total","Percent","Time(sec)","Tab leaves","Medium","Date"],...fRes().map(r=>[r.name,r.cls,r.subject,r.score,r.total,pct(r),Math.round((r.timeMs||0)/1000),r.leaves||0,r.medium||"",r.createdAt?new Date(r.createdAt).toLocaleString("en-IN"):""])];
+  dl("amrit-results.csv","\ufeff"+rows.map(r=>r.map(x=>`"${String(x==null?"":x).replace(/"/g,'""')}"`).join(",")).join("\n"),"text/csv;charset=utf-8");
+}
+
+// ---------- STUDENTS ----------
+function vStu(){
+  const dup=(()=>{const m={};S.stu.forEach(s=>{const k=nk2(s.name);m[k]=(m[k]||0)+1});return Object.values(m).filter(n=>n>1).length})(),nop=S.stu.filter(s=>!s.photo).length;
+  return `<div class="grid grid-cols-3 gap-2 mb-3">${tile("👥",S.stu.length,"Students")}${tile("📷",S.stu.length-nop,"With photo","text-emerald-300")}${tile("⚠️",dup,"Duplicate names",dup?"text-amber-300":"text-white")}</div>
+  <div class="grid grid-cols-2 gap-2 mb-2"><input id="sq" class="inp col-span-2 sm:col-span-1" placeholder="Search student..." value="${esc(S.sq)}"><select id="sc" class="inp"><option value="">All classes</option>${CLASSES.map(c=>`<option value="${c}" ${S.scls===c?"selected":""}>${clsL(c)}</option>`).join("")}</select></div>
+  <div class="flex gap-2 mb-3"><button id="svT" data-a="svT" class="btn2">${S.sv==="grid"?"📋 List":"🖼 Photos"}</button><button class="btn2" data-a="csvStu">⬇ CSV</button></div><div id="sl"></div>`;
+}
+function drawStu(){
+  const L=S.stu.filter(s=>(!S.sq||(String(s.name).toLowerCase().includes(S.sq.toLowerCase())||vlg(s.id).toLowerCase().includes(S.sq.toLowerCase())))&&(!S.scls||String(s.cls)===S.scls));
+  if(S.sv==="grid"){const P=L.filter(s=>s.photo);$("sl").innerHTML=`<div class="text-[.7rem] mu mb-2">${P.length} photos · ${L.length-P.length} without</div><div class="grid grid-cols-3 sm:grid-cols-5 gap-3">${P.slice(0,200).map(s=>`<button data-a="stu" data-id="${esc(s.id)}" class="pn p-2 text-center"><img src="${esc(s.photo)}" class="w-full aspect-square rounded-xl object-cover"><div class="text-[.68rem] font-bold truncate mt-1.5">${esc(s.name)}</div><div class="text-[.6rem] mu">${esc(clsL(s.cls))}</div></button>`).join("")}</div>`;return}
+  const cnt={},sum={};S.res.forEach(r=>{const k=nk2(r.name)+"|"+r.cls;cnt[k]=(cnt[k]||0)+1;sum[k]=(sum[k]||0)+pct(r)});
+  $("sl").innerHTML=`<div class="text-[.7rem] mu mb-2">${L.length} students</div>`+(L.length?`<div class="pn overflow-hidden">${L.slice(0,S.slim).map(s=>{const k=nk2(s.name)+"|"+s.cls,n=cnt[k]||0;return `<div class="row">${av(s,s.name)}<div class="flex-1 min-w-0" data-a="stu" data-id="${esc(s.id)}" style="cursor:pointer"><div class="font-semibold text-sm truncate">${esc(s.name)}</div><div class="text-[.68rem] mu">${esc(clsL(s.cls))}${vlg(s.id)?" · 📍 "+esc(vlg(s.id)):""} · ${n} tests${n?" · avg "+Math.round(sum[k]/n)+"%":""} · joined ${fdt(s.createdAt)}</div></div><button data-a="stu" data-id="${esc(s.id)}" class="btn2">Open</button></div>`}).join("")}</div>${L.length>S.slim?`<button data-a="moreS" class="btn2 w-full mt-3">Show more (${L.length-S.slim})</button>`:""}`:'<div class="text-center text-sm mu py-10 border border-dashed border-white/10 rounded-2xl">No students</div>');
+}
+function stuSheet(id){
+  const s=S.stu.find(x=>x.id===id);if(!s)return toast("Student nahi mila");
+  const k=nk2(s.name),R=S.res.filter(r=>nk2(r.name)===k&&String(r.cls)===String(s.cls)).sort((a,b)=>b.createdAt-a.createdAt);
+  const up=(S.upi[ukey(s.name,s.cls)]||{}).upi||"",avg=R.length?Math.round(R.reduce((a,r)=>a+pct(r),0)/R.length):0,lv=R.reduce((a,r)=>a+(r.leaves||0),0);
+  const bySub=SUBS.map(x=>{const a=R.filter(r=>r.subject===x);const b=a.slice().sort((p,q)=>pct(q)-pct(p))[0];return `<div class="rounded-xl bg-white/5 p-2 text-center"><div class="text-[.62rem] mu">${x}</div><div class="font-extrabold text-sm">${b?b.score+"/"+b.total:"—"}</div><div class="text-[.58rem] mu">${a.length} tries</div></div>`}).join("");
+  const o=sheet(`<div class="flex items-center gap-3">${av(s,s.name,"!w-16 !h-16 !text-2xl")}<div class="min-w-0 flex-1"><div class="text-lg font-extrabold truncate">${esc(s.name)}</div><div class="text-xs mu">${esc(clsL(s.cls))} · joined ${fdt(s.createdAt)}</div>${vlg(s.id)?`<div class="text-xs font-bold text-emerald-300">📍 ${esc(vlg(s.id))}</div>`:""}${s.uid?`<div class="text-[.65rem] mu">ID <code>${esc(s.uid)}</code></div>`:""}</div><button data-a="closeSheet" class="btn2">✕</button></div>
+  <div class="grid grid-cols-3 gap-2 mt-3 text-center"><div class="rounded-xl bg-white/5 p-2"><b class="block text-lg">${R.length}</b><span class="text-[.62rem] mu">Tests</span></div><div class="rounded-xl bg-white/5 p-2"><b class="block text-lg">${avg}%</b><span class="text-[.62rem] mu">Average</span></div><div class="rounded-xl bg-white/5 p-2"><b class="block text-lg ${lv?"text-amber-300":""}">${lv}</b><span class="text-[.62rem] mu">Tab leaves</span></div></div>
+  <div class="grid grid-cols-4 gap-2 mt-2">${bySub}</div>
+  <div class="text-xs mt-3">UPI: ${up?`<b>${esc(up)}</b> <button class="btn2 !py-1" data-a="cp" data-v="${esc(up)}">Copy</button>`:'<span class="mu">not added</span>'}</div>
+  <div class="sec">All tests</div><div class="max-h-48 overflow-y-auto rounded-xl bg-white/5">${R.map(r=>`<div class="flex justify-between gap-2 text-xs px-3 py-2 border-t border-white/5 first:border-0"><span>${esc(r.subject||"")} <span class="mu">· ${fdt(r.createdAt)}${r.leaves?" · ⚠"+r.leaves:""}</span></span><b>${r.score}/${r.total} · ${pct(r)}%</b></div>`).join("")||'<div class="p-3 text-xs mu">No tests</div>'}</div>
+  <div class="grid grid-cols-2 gap-2 mt-4"><button class="btn" data-a="editStu" data-id="${esc(s.id)}">✏️ Edit name / class</button><button class="btnr !py-2.5" data-a="delStu" data-id="${esc(s.id)}">🗑 Delete student</button></div>
+  ${R.length?`<button class="btnr w-full mt-2 !py-2.5" data-a="delStuRes" data-id="${esc(s.id)}">Delete only their ${R.length} test results</button>`:""}`);
+}
+function editStu(id){
+  const s=S.stu.find(x=>x.id===id);if(!s)return;
+  const o=sheet(`<div class="text-base font-extrabold mb-3">Edit student</div><label class="lbl">Name</label><input id="esN" class="inp mb-2" value="${esc(s.name)}"><label class="lbl">Class</label><select id="esC" class="inp mb-2">${CLASSES.map(c=>`<option value="${c}" ${String(s.cls)===c?"selected":""}>${clsL(c)}</option>`).join("")}</select><label class="flex items-center gap-2 text-xs mb-3"><input id="esR" type="checkbox" checked class="accent-indigo-500"> Unke purane test results mein bhi naam/class badlo</label><div class="grid grid-cols-2 gap-2"><button class="btn2" data-a="closeSheet">Cancel</button><button class="btn" id="esOk">Save</button></div>`);
+  $("esOk").onclick=async()=>{
+    const nn=$("esN").value.trim().replace(/\s+/g," "),nc=$("esC").value;if(nn.length<2)return toast("Naam likho");
+    const up={},oldK=nk2(s.name),oldC=String(s.cls);up["testStudents/"+id+"/name"]=nn;up["testStudents/"+id+"/cls"]=nc;
+    if($("esR").checked)S.res.forEach(r=>{if(nk2(r.name)===oldK&&String(r.cls)===oldC){up["testResults/"+r.id+"/name"]=nn;up["testResults/"+r.id+"/cls"]=nc}});
+    try{await update(ref(db),up);toast("Updated ✓");tg("✏️ <b>Student edit</b>\n"+tgx(s.name)+" ("+tgx(clsL(oldC))+") → "+tgx(nn)+" ("+tgx(clsL(nc))+")");$("sheet").remove()}catch(e){toast("Failed: "+(e.code||e.message))}
+  };
+}
+async function delStudent(id,onlyRes){
+  const s=S.stu.find(x=>x.id===id);if(!s)return toast("Student nahi mila");
+  const nm=String(s.name||"").trim(),cl=String(s.cls),k=nk2(nm),same=x=>x&&nk2(x.name)===k&&String(x.cls)===cl;
+  if(!confirm(onlyRes?'"'+nm+'" ke saare test results delete karein?':'"'+nm+'" ('+clsL(cl)+') ko poori tarah delete karein?\nResults, live, UPI, paid sab hat jayega. Bacha naya profile banayega.'))return;
+  try{const up={},[rs,lv]=await Promise.all([get(ref(db,"testResults")),get(ref(db,"testLive"))]);let nr=0;
+    rs.forEach(c=>{if(same(c.val())){up["testResults/"+c.key]=null;nr++}});
+    if(!onlyRes){lv.forEach(c=>{if(same(c.val()))up["testLive/"+c.key]=null});const at=Date.now();
+      S.stu.filter(same).forEach(x=>{up["testStudents/"+x.id]=null;up["testVillage/"+x.id]=null;up["testConfig/deleted/"+x.id]={name:nm,cls:cl,at}});up["testStudents/"+id]=null;up["testVillage/"+id]=null;up["testConfig/deleted/"+id]={name:nm,cls:cl,at};
+      up["testUpi/"+ukey(nm,cl)]=null;Object.entries(S.paid||{}).forEach(([pk,v])=>{if(same(v))up["testPaid/"+pk]=null})}
+    await update(ref(db),up);toast("Done ✓");tg("🗑 <b>"+(onlyRes?"Student results delete":"Student delete")+"</b>\n"+tgx(nm)+" · "+tgx(clsL(cl))+" · "+nr+" results");if($("sheet"))$("sheet").remove();
+  }catch(e){toast("Failed: "+(e.code||e.message))}
+}
+function csvStu(){
+  const cnt={};S.res.forEach(r=>{const k=nk2(r.name)+"|"+r.cls;cnt[k]=(cnt[k]||0)+1});
+  const rows=[["Name","Class","UID","Tests","UPI","Joined","HasPhoto"],...S.stu.map(s=>[s.name,s.cls,s.uid||"",cnt[nk2(s.name)+"|"+s.cls]||0,(S.upi[ukey(s.name,s.cls)]||{}).upi||"",s.createdAt?new Date(s.createdAt).toLocaleString("en-IN"):"",s.photo?"yes":"no"])];
+  dl("amrit-students.csv","\ufeff"+rows.map(r=>r.map(x=>`"${String(x==null?"":x).replace(/"/g,'""')}"`).join(",")).join("\n"),"text/csv;charset=utf-8");
+}
+
+// ---------- REWARDS ----------
+function vilData(){
+  const by={};
+  S.stu.forEach(s=>{const v=vlg(s.id);if(!v)return;const k=v.trim().toLowerCase();(by[k]=by[k]||{name:v,list:[]}).list.push(s)});
+  return Object.values(by).map(g=>{
+    const all=g.list.map(s=>{const k=nk2(s.name),R=S.res.filter(r=>nk2(r.name)===k&&String(r.cls)===String(s.cls)&&Number(r.total)>0);
+      let pts=0,tot=0,ms=0,n=0;SUBS.forEach(sub=>{const b=R.filter(r=>r.subject===sub).sort(cmpR)[0];if(b){pts+=b.score;tot+=b.total;ms+=b.timeMs||0;n++}});
+      return{s,pts,tot,ms,n,tests:R.length}});
+    const ranked=all.filter(x=>x.n>0).sort((x,y)=>(y.pts-x.pts)||(x.ms-y.ms));
+    const P=ranked.reduce((q,x)=>q+x.pts,0),T=ranked.reduce((q,x)=>q+x.tot,0),tests=all.reduce((q,x)=>q+x.tests,0);
+    return{name:g.name,count:g.list.length,active:ranked.length,tests,pct:T?Math.round(P*1000/T)/10:0,ranked}}).sort((x,y)=>x.name.localeCompare(y.name));
+}
+function vilTop(){
+  const D=vilData(),LB=D.filter(g=>g.active).slice().sort((x,y)=>(y.pct-x.pct)||(y.active-x.active));
+  const noV=S.stu.filter(s=>!vlg(s.id)).length,idle=D.filter(g=>!g.active).map(g=>g.name);
+  const low=D.filter(g=>g.count>=3&&g.active/g.count<.5&&g.active>0).map(g=>g.name+" ("+g.active+"/"+g.count+")");
+  const tips=[LB.length?`🏆 Sabse aage: <b>${esc(LB[0].name)}</b> (${LB[0].pct}%)`:"",
+    D.length?`👥 Sabse zyada bache: <b>${esc(D.slice().sort((x,y)=>y.count-x.count)[0].name)}</b> (${D.slice().sort((x,y)=>y.count-x.count)[0].count})`:"",
+    noV?`⚠️ ${noV} bachon ka gaon abhi save nahi hai`:"",
+    low.length?`📉 Kam participation: ${esc(low.join(", "))}`:"",
+    idle.length?`💤 Kisi ne test nahi diya: ${esc(idle.join(", "))}`:""].filter(Boolean);
+  return `<div class="sec">📍 Village leaderboard (sirf aapko dikhta hai)</div><div class="pn overflow-hidden"><div class="px-4 py-2 text-[.65rem] mu flex items-center gap-2"><span class="flex-1">Gaon ki ranking = sabke best score ka % · neeche har gaon ke top 3</span><button class="btn2 !py-1" data-a="vilCsv">⬇ CSV</button></div>${tips.length?`<div class="px-4 pb-3 text-xs leading-6">${tips.join("<br>")}</div>`:""}${LB.length?LB.map((g,i)=>`<div class="px-4 py-3 border-t border-white/5"><div class="flex items-center gap-2"><b class="w-6 text-center">${["🥇","🥈","🥉"][i]||i+1}</b><span class="flex-1 min-w-0 truncate text-sm font-extrabold text-emerald-300">📍 ${esc(g.name)}</span><b class="text-sm">${g.pct}%</b></div><div class="text-[.65rem] mu ml-8">${g.active}/${g.count} bache ne test diya · ${g.tests} tests</div>${g.ranked.slice(0,3).map((x,k)=>`<div class="flex items-center gap-2 text-xs mt-1.5 ml-8"><b class="w-5 text-center">${["🥇","🥈","🥉"][k]}</b><span class="flex-1 min-w-0 truncate"><b>${esc(x.s.name)}</b> <span class="mu">${esc(clsL(x.s.cls))} · ${x.n} subj</span></span><b>${x.pts}/${x.tot}</b><span class="mu">${ftm(x.ms)}</span></div>`).join("")}</div>`).join(""):'<div class="p-4 text-xs mu border-t border-white/5">Abhi kisi gaon ka test result nahi aaya</div>'}</div>`;
+}
+function vilCsv(){
+  const rows=[["Village","Rank","Name","Class","Points","Total","Subjects","Time(s)","Village %"]];
+  vilData().forEach(g=>g.ranked.forEach((x,i)=>rows.push([g.name,i+1,x.s.name,x.s.cls,x.pts,x.tot,x.n,Math.round(x.ms/1000),g.pct])));
+  dl("village-toppers.csv","\ufeff"+rows.map(r=>r.map(c=>`"${String(c==null?"":c).replace(/"/g,'""')}"`).join(",")).join("\n"),"text/csv;charset=utf-8");
+}
+function vTop(){
+  const W=winners(),cf=S.cfg;
+  const rows=W.map((w,i)=>{
+    if(w.none)return `<div class="px-4 py-3 text-xs mu">🏆 Abhi koi topper nahi — topper = chaaron subject mein ${FULL_Q}/${FULL_Q} (all-time ke liye ${cf.minClasses} class)</div>`;
+    const nm=String(w.r.name||"Student"),cl=w.classes||[w.r.cls],u=(cl.map(c=>(S.upi[ukey(nm,c)]||{}).upi).find(Boolean))||"";
+    const pk=ukey(nm,cl[0])+"_"+Math.round(w.r.createdAt||0),isPaid=!!S.paid[pk],link=u?`upi://pay?pa=${u}&pn=${encodeURIComponent(nm)}&am=${w.amt}.00&cu=INR&tn=${encodeURIComponent("Amrit Test Topper Reward")}`:"";
+    return `<div class="px-4 py-3 ${i?"border-t border-white/5":""}"><div class="flex items-center gap-2"><div class="flex-1 min-w-0"><div class="text-[.68rem] font-bold text-amber-300">${w.tag}</div><div class="font-semibold text-sm truncate">${esc(nm)} <span class="mu font-normal text-xs">· ${esc(cl.map(clsL).join(", "))}</span></div><div class="text-[.68rem] mu">${w.r.score}/${w.r.total}${w.r.timeMs?" · ⏱ "+ftm(w.r.timeMs):""}</div></div><div class="text-lg font-extrabold text-emerald-300">₹${w.amt}</div></div>${w.left>0?`<div class="mt-2 text-xs font-semibold text-amber-300 bg-amber-400/10 rounded-xl px-3 py-2">⏳ ${Math.ceil(w.left/864e5)} din baad inaam (${cf.holdDays} din tak koi hara na paye)</div>`:u?`<div class="flex items-center gap-2 mt-2"><div class="flex-1 min-w-0 text-xs font-semibold truncate">UPI: ${esc(u)}</div><button data-a="cp" data-v="${esc(u)}" class="btn2 !py-1.5">Copy</button><a href="${esc(link)}" class="btn !py-1.5 inline-block">Pay ₹${w.amt}</a></div><div class="mt-2">${isPaid?`<div class="text-xs font-bold text-emerald-300">✅ Paid mark ho gaya</div>`:`<button data-a="paid" data-pk="${esc(pk)}" data-pn="${esc(nm)}" data-pc="${esc(cl[0])}" data-pa="${w.amt}" class="btn2 w-full">✅ Paid mark karo</button>`}</div>`:`<div class="mt-2 text-xs mu">UPI ID abhi nahi daali</div>`}</div>`}).join("");
+  const fld=(id,l,v)=>`<label class="flex-1 text-[.65rem] font-bold mu">${l}<input id="${id}" type="number" min="0" value="${v}" class="inp mt-1"></label>`;
+  const paid=Object.entries(S.paid||{}).map(([k,v])=>({k,...v})).sort((a,b)=>(b.at||0)-(a.at||0));
+  const tot=paid.reduce((s,x)=>s+(Number(x.amt)||0),0),all=groups("").slice(0,15);
+  return `<div class="pn overflow-hidden"><div class="px-4 py-3" style="background:rgba(251,191,36,.08)"><div class="text-sm font-extrabold text-amber-300">🎁 Topper Rewards</div><div class="text-[.68rem] mu mb-2">Pay dabao → UPI app khulegi</div><div class="flex gap-2">${fld("rcC","Class ₹",cf.classAmt)}${fld("rcT","All-time ₹",cf.topAmt)}${fld("rcN","Min class",cf.minClasses)}${fld("rcH","Hold days",cf.holdDays)}</div><div class="text-[.62rem] mu mt-1">Topper = 4 subject × ${FULL_Q}/${FULL_Q}. Hold days = itne din koi hara na paye tabhi Pay dikhega. ⚠ Site par rule text 2 din likha hai.</div><div class="flex gap-2 mt-2"><button class="btn !py-1.5" data-a="rcSave">💾 Save</button><button class="btn2 !py-1.5" data-a="annW">📢 Winners announce</button></div></div>${rows}</div>
+  <div class="sec">💸 Paid history · total ₹${tot}</div><div class="pn overflow-hidden">${paid.length?paid.map(p=>`<div class="row text-xs"><span class="flex-1 min-w-0 truncate"><b>${esc(p.name)}</b> <span class="mu">${esc(clsL(String(p.cls||"")))} · ${fdt(p.at)}</span></span><b class="text-emerald-300">₹${Number(p.amt)||0}</b><button data-a="unpay" data-pk="${esc(p.k)}" class="btnr !py-1">Undo</button></div>`).join(""):'<div class="p-4 text-xs mu">Abhi koi payment mark nahi</div>'}</div>
+  <div class="sec">🥇 Overall leaderboard (top 15)</div><div class="pn overflow-hidden">${all.map((g,i)=>`<div class="row text-xs"><b class="w-5 text-center ${i<3?"text-amber-300":"mu"}">${i+1}</b><span class="flex-1 min-w-0 truncate"><b>${esc(g.name)}</b> <span class="mu">${esc(clsL(g.cls))} · ${g.n} subj</span></span><b>${g.score}/${g.total}</b><span class="mu">${ftm(g.timeMs)}</span></div>`).join("")||'<div class="p-4 text-xs mu">No data</div>'}</div>`;
+}
+
+// ---------- QUESTION BANK ----------
+const normO=o=>Array.isArray(o)?o:(o&&typeof o==="object"?Object.keys(o).sort((a,b)=>a-b).map(k=>o[k]):[]);
+function rd(c){
+  if(!c)return{q:"",o:["","","",""],c:0};
+  const o=normO(c.options||c.opts).map(x=>String(x==null?"":x));while(o.length<4)o.push("");
+  const raw=c.correct!=null?c.correct:c.answer;let ci=Number(raw);
+  if(raw==null||raw===""||!Number.isFinite(ci)){const t=String(raw==null?"":raw).trim(),U=t.toUpperCase();ci=/^[A-H]$/.test(U)?U.charCodeAt(0)-65:o.findIndex(x=>x.trim()===t)}
+  return{q:String(c.q||c.question||""),o,c:ci<0?0:ci};
+}
+const preview=it=>{const x=rd(it.en).q?rd(it.en):rd(it.hi);return x.q||"(unreadable)"};
+function vBank(){
+  const B=S.bank,tg2=`<div class="grid grid-cols-2 gap-2 mb-3"><button data-a="bm" data-m="ed" class="chip !py-2 ${B.mode!=="csv"?"on":""}">✏️ Editor</button><button data-a="bm" data-m="csv" class="chip !py-2 ${B.mode==="csv"?"on":""}">📄 CSV Upload</button></div>`;
+  if(B.mode==="csv")return tg2+'<div id="qv"></div>';
+  let h=tg2+`<div class="flex gap-2 overflow-x-auto pb-2 mb-3">${CLASSES.map(c=>`<button data-a="bc" data-c="${c}" class="chip ${B.cls===c?"on":""}">${clsL(c)}</button>`).join("")}</div>`;
+  if(!B.cls)return h+'<div class="text-center text-sm mu py-12 border border-dashed border-white/10 rounded-2xl">Class chuno</div>';
+  if(B.loading||!B.data)return h+'<div class="text-center text-sm mu py-12">Loading...</div>';
+  if(!B.sub){const ks=Object.keys(B.data);return h+`<button data-a="newsub" class="btn w-full mb-3">＋ Add subject / question</button>`+(ks.length?`<div class="grid grid-cols-2 sm:grid-cols-4 gap-3">${ks.map(k=>`<button data-a="sub" data-k="${esc(k)}" class="pn p-4 text-left"><div class="text-sm font-extrabold truncate">${esc(B.data[k].name||k)}</div><div class="text-[.7rem] mu">${Object.keys(B.data[k].items||{}).length} questions</div></button>`).join("")}</div>`:'<div class="text-center text-sm mu py-10">Is class mein koi subject nahi</div>')}
+  const s=B.data[B.sub];if(!s){B.sub=null;return vBank()}
+  const it=Object.entries(s.items||{}).filter(([,v])=>v),en=it.filter(([,v])=>v.en).length,hi=it.filter(([,v])=>v.hi).length;
+  return h+`<div class="flex items-center justify-between mb-2"><button data-a="back" class="btn2">← Subjects</button><div class="text-sm font-extrabold truncate px-2">${esc(s.name||B.sub)} (${it.length})</div><button data-a="delsub" class="btnr">🗑</button></div><div class="text-[.7rem] mb-3 ${en===hi?"text-emerald-300":"text-amber-300"}">EN ${en} · HI ${hi} ${en===hi?"✔ barabar":"⚠ barabar nahi"}</div>
+  <div class="grid grid-cols-2 gap-2 mb-3"><button data-a="addq" class="btn">＋ Question</button><button data-a="bulk" class="btn2">📋 Bulk add</button></div>
+  <div class="pn overflow-hidden">${it.map(([id,v],i)=>`<div class="flex items-start gap-3 px-4 py-3 ${i?"border-t border-white/5":""}"><div class="w-6 text-xs font-bold text-indigo-300 pt-0.5">${i+1}</div><div class="flex-1 min-w-0"><div class="text-sm font-semibold line-clamp-2">${esc(preview(v))}</div><div class="text-[.65rem] mu mt-0.5">${v.en?"EN ":""}${v.hi?"HI":""}</div></div><button data-a="eq" data-id="${id}" class="btn2 !px-2.5 !py-1.5">✏️</button><button data-a="dq" data-id="${id}" class="btnr">🗑</button></div>`).join("")||'<div class="p-6 text-center text-sm mu">No questions</div>'}</div>`;
+}
+async function loadBank(cls){
+  S.bank.loading=true;
+  try{const sn=await get(ref(db,"testBank/"+cls));if(S.bank.cls===cls)S.bank.data=sn.val()||{}}catch(e){toast("Load failed: "+(e.code||e.message));S.bank.data={}}
+  S.bank.loading=false;if(S.tab==="bank")render();
+}
+function qForm(id){
+  const B=S.bank,s=B.sub?B.data[B.sub]:null,it=(id&&s&&s.items[id])||{};
+  const blk=L=>{const x=rd(it[L]);return`<div data-l="${L}" class="${L==="hi"?"hidden":""}"><textarea class="inp q" rows="3" placeholder="Question (${L==="en"?"English":"हिन्दी"})">${esc(x.q)}</textarea>${x.o.map((o,i)=>`<div class="flex items-center gap-2 mt-2"><input type="radio" name="c${L}" value="${i}" ${x.c===i?"checked":""} class="accent-emerald-500 w-4 h-4"><input class="inp o" placeholder="Option ${"ABCDEF"[i]||i+1}" value="${esc(o)}"></div>`).join("")}<div class="text-[.65rem] mu mt-1">● Sahi option select karo</div></div>`};
+  const o=sheet(`<div class="text-base font-extrabold mb-3">${id?"Edit question":"New question"}</div>${!B.sub?`<input id="sn" class="inp mb-3" placeholder="Subject name (Maths / Science / English / Hindi / Physics / Chemistry / Biology / History / Political Science / Geography / Economics)">`:""}<div class="flex gap-2 mb-3"><button data-lt="en" class="chip on">English</button><button data-lt="hi" class="chip">हिन्दी</button></div>${blk("en")}${blk("hi")}<div class="grid grid-cols-2 gap-2 mt-4"><button id="x" class="btn2">Cancel</button><button id="ok" class="btn">Save</button></div>`);
+  o.querySelectorAll("[data-lt]").forEach(b=>b.onclick=()=>{o.querySelectorAll("[data-lt]").forEach(x=>x.classList.toggle("on",x===b));o.querySelectorAll("[data-l]").forEach(d=>d.classList.toggle("hidden",d.dataset.l!==b.dataset.lt))});
+  o.querySelector("#x").onclick=()=>o.remove();
+  o.querySelector("#ok").onclick=async()=>{
+    const item={...it};let any=false;
+    for(const L of["en","hi"]){const d=o.querySelector(`[data-l="${L}"]`),q=d.querySelector(".q").value.trim(),opts=[...d.querySelectorAll(".o")].map(i=>i.value.trim()),r=d.querySelector("input[type=radio]:checked"),ci=r?+r.value:0;
+      if(!q){delete item[L];continue}
+      if(opts.filter(Boolean).length<2||!opts[ci])return toast("2+ options aur sahi jawab chahiye ("+L+")");
+      while(opts.length&&!opts[opts.length-1])opts.pop();item[L]={q,options:opts,correct:ci};any=true}
+    if(!any)return toast("Pehle sawaal likho");
+    let sk=B.sub;
+    if(!sk){const nm=o.querySelector("#sn").value.trim();if(!nm)return toast("Subject name likho");sk=nm.replace(/[.#$\/\[\]\s]+/g,"_");if(!B.data[sk])await set(ref(db,`testBank/${B.cls}/${sk}/name`),nm)}
+    try{const key=id||push(ref(db,`testBank/${B.cls}/${sk}/items`)).key;await set(ref(db,`testBank/${B.cls}/${sk}/items/${key}`),item);toast("Saved ✓");tg("✏️ <b>Sawaal save</b>: "+tgx(clsL(B.cls))+" · "+tgx(sk)+(id?" (edit)":" (naya)"));o.remove();B.sub=sk;await loadBank(B.cls)}catch(e){toast("Save failed: "+(e.code||e.message))}
+  };
+}
+function bulkForm(){
+  const B=S.bank,o=sheet(`<div class="text-base font-extrabold mb-1">Bulk add</div><p class="text-[.72rem] mu mb-2">Ek line = ek sawaal:<br><code>Question | A | B | C | D | B</code><br>Aakhri = sahi option letter.</p><select id="bl" class="inp mb-2"><option value="en">English</option><option value="hi">Hindi</option></select><textarea id="bt" rows="9" class="inp" placeholder="2+2 = ? | 3 | 4 | 5 | 6 | B"></textarea><div class="grid grid-cols-2 gap-2 mt-3"><button id="x" class="btn2">Cancel</button><button id="ok" class="btn">Import</button></div>`);
+  o.querySelector("#x").onclick=()=>o.remove();
+  o.querySelector("#ok").onclick=async()=>{
+    const L=o.querySelector("#bl").value,rows=o.querySelector("#bt").value.split("\n").map(l=>l.split("|").map(x=>x.trim())).filter(p=>p.length>=4&&p[0]);
+    const base=`testBank/${B.cls}/${B.sub}/items`;let n=0,bad=0;
+    for(const p of rows){const Lt=p[p.length-1].toUpperCase(),opts=p.slice(1,-1),ci="ABCDEF".indexOf(Lt);if(opts.length<2||ci<0||ci>=opts.length||!/^[A-F]$/.test(Lt)){bad++;continue}await set(push(ref(db,base)),{[L]:{q:p[0],options:opts,correct:ci}});n++}
+    toast(`Imported ${n}${bad?`, skipped ${bad}`:""}`);tg("📥 <b>Bulk sawaal</b>: "+tgx(clsL(B.cls))+" · "+tgx(B.sub)+" — "+n+" add"+(bad?", "+bad+" skip":""));o.remove();await loadBank(B.cls);
+  };
+}
+// ----- CSV upload (EN ya HI, ek-ek file) -----
+const parseCsv=t=>{const rows=[];let r=[],c="",q=false;t=t.replace(/^\ufeff/,"");for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}else if(ch==='"')q=true;else if(ch===","){r.push(c);c=""}else if(ch==="\n"||ch==="\r"){if(ch==="\r"&&t[i+1]==="\n")i++;r.push(c);c="";rows.push(r);r=[]}else c+=ch}if(c!==""||r.length){r.push(c);rows.push(r)}return rows.filter(x=>x.some(y=>y.trim()))};
+const SUBJ0={maths:"Maths",math:"Maths",mathematics:"Maths",ganit:"Maths","गणित":"Maths",science:"Science",vigyan:"Science","विज्ञान":"Science",english:"English",angrezi:"English","अंग्रेजी":"English","अंग्रेज़ी":"English",hindi:"Hindi","हिंदी":"Hindi","हिन्दी":"Hindi",physics:"Physics",bhautiki:"Physics","भौतिकी":"Physics","भौतिक विज्ञान":"Physics",chemistry:"Chemistry",rasayan:"Chemistry","रसायन":"Chemistry","रसायन विज्ञान":"Chemistry",biology:"Biology","जीव विज्ञान":"Biology","जीवविज्ञान":"Biology",history:"History",itihas:"History","इतिहास":"History","political science":"Political Science","pol science":"Political Science",polity:"Political Science","राजनीति विज्ञान":"Political Science","राजनीतिक विज्ञान":"Political Science",geography:"Geography",bhugol:"Geography","भूगोल":"Geography",economics:"Economics",arthshastra:"Economics","अर्थशास्त्र":"Economics"};
+const SUBJ=Object.fromEntries(Object.entries(SUBJ0).map(([k,v])=>[k.normalize("NFD"),v]));
+const subjOf=s=>SUBJ[String(s||"").trim().normalize("NFD").toLowerCase()];
+const dig=s=>String(s==null?"":s).replace(/[०-९]/g,d=>"०१२३४५६७८९".indexOf(d));
+const normCls=v=>{const x=dig(v).toLowerCase().replace(/class|कक्षा|\s/g,"");return CLASSES.includes(x)?x:""};
+function readRows(rows,defCls,ctx){
+  ctx=ctx||{};const off=ctx.off||{};
+  const h=rows[0].map(x=>x.trim().toLowerCase()),has=re=>h.findIndex(x=>re.test(x));let m,body=rows;
+  if(has(/^(subject|vishay|विषय)$/)>=0&&has(/^(question|sawal|prashn|q|प्रश्न|सवाल)$/)>=0){
+    m={cls:has(/^(class|cls|kaksha|कक्षा)$/),sub:has(/^(subject|vishay|विषय)$/),q:has(/^(question|sawal|prashn|q|प्रश्न|सवाल)$/),o:[/^(option[ _]?1|opt[ _]?1|a|विकल्प ?1)$/,/^(option[ _]?2|opt[ _]?2|b|विकल्प ?2)$/,/^(option[ _]?3|opt[ _]?3|c|विकल्प ?3)$/,/^(option[ _]?4|opt[ _]?4|d|विकल्प ?4)$/].map(has),a:has(/^(correct|answer|ans|sahi|सही|उत्तर)$/),id:has(/^(id|qid|q_id|q no|qno|no|sr|sr no|sno|number)$/),t:has(/^(type|qtype|prakar|प्रकार)$/),ch:has(/^(chapter|ch|adhyay|अध्याय|topic)$/)};body=rows.slice(1);
+  }else{const o=rows[0].length>=8?1:0;m={cls:o?0:-1,sub:o,q:o+1,o:[o+2,o+3,o+4,o+5],a:o+6,id:-1,t:-1,ch:-1}}
+  const items=[],pos=ctx.pos||(ctx.pos={}),seen=ctx.seen||(ctx.seen=new Set());let bad=0;
+  body.forEach(r=>{
+    const get=i=>i>=0&&r[i]!=null?String(r[i]).trim():"",subject=subjOf(get(m.sub)),cls=m.cls>=0&&get(m.cls)?normCls(get(m.cls)):defCls;
+    if(!subject||!cls){bad++;return}
+    const pk=cls+"|"+subject,n=pos[pk]=(pos[pk]||0)+1,raw=m.o.map(get),q=get(m.q),v=dig(get(m.a));
+    let c=/^[1-4]$/.test(v)?+v-1:/^[a-d]$/i.test(v)?v.toLowerCase().charCodeAt(0)-97:raw.findIndex(o=>o&&o.toLowerCase()===v.toLowerCase());
+    if(!q||raw.filter(Boolean).length<2||c<0||c>3||!raw[c]){bad++;return}
+    const idv=m.id>=0?dig(get(m.id)):"";let key=idv?"i"+idv.replace(/[.$#\[\]\/\s]/g,"_").slice(0,40):"q"+String(n+(off[pk]||0)).padStart(4,"0");
+    while(seen.has(pk+"|"+key))key+="_x";seen.add(pk+"|"+key);
+    const tv=get(m.t).toLowerCase().replace(/[^a-z]/g,""),tt=/^(tf|truefalse|sahigalat)$/.test(tv)?"tf":/^(fill|fillblank|fillintheblank|blank)$/.test(tv)?"fill":/^(ar|assertion|assertionreason)$/.test(tv)?"ar":/^(case|casebased)$/.test(tv)?"case":/^(mcq|)$/.test(tv)?(tv?"mcq":""):"",chv=get(m.ch).slice(0,60);
+    items.push({cls,subject,key,q,options:raw.filter(Boolean),correct:raw.slice(0,c).filter(Boolean).length,t:tt,ch:chv});
+  });
+  return{items,bad};
+}
+const subKeyOf=(b,n)=>Object.keys(b||{}).find(k=>((b[k]||{}).name||k)===n)||n.toLowerCase();
+function bindCsv(){
+  const v=$("qv");if(!v)return;let files=[];
+  v.innerHTML=`<div class="pn p-4"><div class="text-sm font-extrabold mb-1">📄 CSV Upload (ek saath kai files)</div><p class="text-[.7rem] mu mb-3">Columns: <code>subject, question, option1-4, correct</code> (class / id / <code>type</code> (mcq, tf, fill, ar, case) / <code>chapter</code> optional; correct = 1-4 ya A-D). Ek saath kitni bhi CSV chun sakte ho (EN + HI mix bhi). File ke naam me <code>hi</code>/<code>en</code> ho ya Hindi akshar ho to language apne aap pakdi jaati hai. Ek subject ki kai CSV daaloge to naye sawaal purane ke <b>baad jud</b> jaate hain.</p>
+  <div class="grid grid-cols-2 gap-2 mb-2"><div><label class="lbl">Language</label><select id="clang" class="inp"><option value="auto">Auto (har file ki alag)</option><option value="en">English (EN)</option><option value="hi">Hindi (HI)</option></select></div><div><label class="lbl">Default class (agar CSV mein class column na ho)</label><select id="ccls" class="inp">${CLASSES.map(c=>`<option value="${c}" ${S.bank.cls===c?"selected":""}>${clsL(c)}</option>`).join("")}</select></div></div>
+  <input id="cf" type="file" multiple accept=".csv,text/csv" class="inp mb-2"><div id="cinfo" class="hidden mb-2 rounded-xl bg-indigo-500/10 border border-indigo-400/30 p-3 text-xs"></div>
+  <label class="flex items-center gap-2 text-xs mb-1"><input id="capp" type="checkbox" checked class="accent-indigo-500"> Naye sawaal purane ke baad jodo (append) · same sawaal dobara nahi judega</label>
+  <label class="flex items-center gap-2 text-xs mb-1"><input id="cskip" type="checkbox" checked class="accent-indigo-500"> Maujood sawaal skip karo (overwrite nahi)</label>
+  <label class="flex items-center gap-2 text-xs mb-3"><input id="crep" type="checkbox" class="accent-rose-500"> <b class="text-rose-300">Replace mode:</b> is language ke purane sawaal hatao (backup auto-download)</label>
+  <div class="flex gap-2"><button id="cgo" class="btn flex-1">🚀 Upload</button><button id="csam" class="btn2">Sample CSV</button></div>
+  <div id="cprog" class="hidden mt-3"><div class="flex justify-between text-xs font-semibold mb-1"><span id="cpt">...</span><span id="cpp">0%</span></div><div class="h-2.5 rounded-full bg-white/10 overflow-hidden"><div id="cpb" class="h-full bg-indigo-500 transition-all" style="width:0%"></div></div></div></div>
+  <div class="pn p-4 mt-3"><div class="text-sm font-extrabold mb-2">Language coverage (EN = HI hona chahiye)</div><div id="ccov" class="text-xs mu">Loading...</div></div>`;
+  const prog=(p,t)=>{$("cprog").classList.remove("hidden");$("cpb").style.width=p+"%";$("cpp").textContent=p+"%";$("cpt").textContent=t};
+  const loadCov=async()=>{try{const all=(await get(ref(db,"testBank"))).val()||{};const rows=[];Object.entries(all).forEach(([c,subs])=>Object.entries(subs||{}).forEach(([k,sv])=>{let en=0,hi=0;Object.values((sv&&sv.items)||{}).forEach(it=>{if(!it)return;if(it.en)en++;if(it.hi)hi++});if(en||hi)rows.push({c,n:(sv&&sv.name)||k,en,hi})}));rows.sort((a,b)=>CLASSES.indexOf(a.c)-CLASSES.indexOf(b.c)||a.n.localeCompare(b.n));$("ccov").innerHTML=rows.map(r=>`<div class="flex justify-between py-0.5 ${r.en===r.hi?"":"text-amber-300"}"><span>${esc(clsL(r.c))} · ${esc(r.n)}</span><span>EN <b>${r.en}</b> · HI <b>${r.hi}</b> ${r.en===r.hi?"✔":"⚠"}</span></div>`).join("")||"Abhi koi sawaal nahi"}catch(e){$("ccov").textContent="Load fail"}};
+  loadCov();
+  const langOf=f=>{const sel=$("clang").value;if(sel!=="auto")return sel;const dv=(f.txt.match(/[\u0900-\u097F]/g)||[]).length/Math.max(1,f.txt.length),nm=f.name;return /(^|[^a-z])(hi|hindi)([^a-z]|$)/i.test(nm)?"hi":/(^|[^a-z])(en|english)([^a-z]|$)/i.test(nm)?"en":(dv>.05?"hi":"en")};
+  const parseAll=ctxs=>{const items=[],per=[];let bad=0;files.forEach(f=>{const rows=parseCsv(f.txt),L=langOf(f);if(!rows.length){per.push({f,L,n:0});return}const r=readRows(rows,$("ccls").value,ctxs[L]||(ctxs[L]={}));r.items.forEach(x=>{x.L=L;x.fname=f.name;items.push(x)});bad+=r.bad;per.push({f,L,n:r.items.length})});return{items,bad,per}};
+  const showInfo=()=>{const b=$("cinfo");if(!files.length){b.classList.add("hidden");return}const {items,bad,per}=parseAll({}),s={};items.forEach(x=>{const k=clsL(x.cls)+" "+x.subject+" ("+x.L.toUpperCase()+")";s[k]=(s[k]||0)+1});b.classList.remove("hidden");b.innerHTML=`<b>${files.length}</b> file · <b>${items.length}</b> sawaal mile${bad?` · <span class="text-rose-300">${bad} galat rows skip</span>`:""}<br>${per.map(p=>esc(p.f.name)+" → "+p.L.toUpperCase()+": <b>"+p.n+"</b>").join("<br>")}<br>${Object.entries(s).map(([k,n])=>esc(k)+": <b>"+n+"</b>").join(" · ")}`};
+  $("cf").onchange=async()=>{files=[];for(const f of Array.from($("cf").files))files.push({name:f.name,txt:await f.text()});showInfo()};
+  $("ccls").onchange=showInfo;$("clang").onchange=showInfo;
+  $("csam").onclick=()=>dl("questions-sample.csv","\ufeffclass,subject,type,chapter,question,option1,option2,option3,option4,correct\n10,Maths,mcq,Real Numbers,HCF of 12 and 18 is?,3,6,9,12,2\n10,Maths,tf,Real Numbers,√2 is an irrational number.,True,False,,,1\n10,Science,fill,Acids Bases,pH of a neutral solution is ____.,0,7,14,1,2\n10,Science,ar,Electricity,\"Assertion: Copper is used in wiring. Reason: Copper has low resistivity.\",Both true and R explains A,Both true but R does not explain A,A true R false,A false R true,1\n","text/csv");
+  $("cgo").onclick=async()=>{
+    if(!files.length)return toast("Pehle CSV chuno");
+    const rep=$("crep").checked,skip=$("cskip").checked,app=$("capp").checked,p1=parseAll({}),items0=p1.items;if(!items0.length)return toast("Koi valid sawaal nahi — format check karo");
+    const langs=[...new Set(items0.map(x=>x.L))];if(rep&&langs.length>1)return toast("Replace mode mein sirf ek hi language ki files chuno");
+    const L0=langs[0],O=L0==="en"?"hi":"en",classes=[...new Set(items0.map(x=>x.cls))];
+    const msg=(rep?"REPLACE ":"Upload ")+langs.map(l=>l.toUpperCase()).join("+")+": "+files.length+" file, "+items0.length+" sawaal | "+classes.map(clsL).join(", ")+(p1.bad?" | galat skip: "+p1.bad:"");
+    if(rep){if(prompt(msg+"\nPurane "+L0.toUpperCase()+" sawaal (in subjects ke) delete honge.\nConfirm: UPDATE likho")!=="UPDATE")return toast("Cancel")}else if(!confirm(msg+"\nAage badhein?"))return;
+    const bt=$("cgo");bt.disabled=true;
+    try{
+      prog(2,"Purana data padh raha hoon...");const old={};for(const c of classes)old[c]=(await get(ref(db,"testBank/"+c))).val()||{};
+      if(rep)dl("testBank-backup-"+stamp()+".json",JSON.stringify(old,null,1),"application/json");
+      const ctxs={},exQ={};
+      if(app&&!rep)langs.forEach(L=>{const off={};items0.filter(x=>x.L===L).forEach(x=>{const pk=x.cls+"|"+x.subject;if(off[pk]!=null)return;const its=(((old[x.cls]||{})[subKeyOf(old[x.cls],x.subject)]||{}).items)||{};let mx=0;const qs=new Set();Object.entries(its).forEach(([id,it])=>{if(!it||!it[L])return;const m=/^q(\d+)/.exec(id);if(m)mx=Math.max(mx,+m[1]);if(it[L].q)qs.add(String(it[L].q).trim())});off[pk]=mx;exQ[L+"|"+pk]=qs});ctxs[L]={off}});
+      const items=parseAll(ctxs).items,bid=Date.now().toString(36),at=Date.now(),keyOf={},up={},newK={};let dup=0;
+      items.forEach(x=>{const L=x.L,pk=x.cls+"|"+x.subject,ck=pk;if(!keyOf[ck])keyOf[ck]=subKeyOf(old[x.cls],x.subject);const base=`testBank/${x.cls}/${keyOf[ck]}`,ex=((((old[x.cls]||{})[keyOf[ck]]||{}).items||{})[x.key]||{})[L];
+        if(skip&&!rep&&ex){dup++;return}
+        if(app&&!rep){const qs=exQ[L+"|"+pk];if(qs){const t=String(x.q).trim();if(qs.has(t)){dup++;return}qs.add(t)}}
+        up[base+"/name"]=x.subject;up[base+"/items/"+x.key+"/"+L]=Object.assign({q:x.q,options:x.options,correct:x.correct},x.t?{t:x.t}:{},x.ch?{ch:x.ch}:{});up[base+"/items/"+x.key+"/b_"+L]={id:bid,name:x.fname,at};
+        (newK[x.cls+"/"+keyOf[ck]]=newK[x.cls+"/"+keyOf[ck]]||new Set()).add(x.key)});
+      const ent=Object.entries(up);if(!ent.length){prog(100,"Sab sawaal pehle se maujood ("+dup+")");bt.disabled=false;return}
+      for(let i=0;i<ent.length;i+=300){await update(ref(db),Object.fromEntries(ent.slice(i,i+300)));prog(Math.round(Math.min(ent.length,i+300)/ent.length*(rep?70:100)),"Upload ho raha hai...")}
+      let rem=0;
+      if(rep){const L=L0,del={};Object.keys(newK).forEach(node=>{const [cl,k]=node.split("/"),its=((old[cl]||{})[k]||{}).items||{};Object.entries(its).forEach(([id,it])=>{if(newK[node].has(id))return;const ip=`testBank/${cl}/${k}/items/${id}`;if(!it||!it[O]){del[ip]=null;rem++}else if(it[L]||it["b_"+L]){del[ip+"/"+L]=null;del[ip+"/b_"+L]=null;rem++}})});
+        const de=Object.entries(del);for(let i=0;i<de.length;i+=400){await update(ref(db),Object.fromEntries(de.slice(i,i+400)));prog(70+Math.round(Math.min(de.length,i+400)/de.length*28),"Purana delete ho raha hai...")}}
+      const added=Object.values(newK).reduce((s,a)=>s+a.size,0);
+      prog(100,"✔ Ho gaya! "+langs.map(l=>l.toUpperCase()).join("+")+" · "+files.length+" file · +"+added+(rep?" | purane hataye: "+rem:"")+(dup?" | skip: "+dup:""));
+      toast("CSV upload ✓");tg("📥 <b>CSV "+(rep?"REPLACE":"upload")+" "+langs.map(l=>l.toUpperCase()).join("+")+"</b>\n"+items.length+" sawaal · "+files.length+" file · "+tgx(files.map(f=>f.name).join(", ").slice(0,300))+(rep?"\nPurane hataye: "+rem:""));
+      $("cf").value="";files=[];$("cinfo").classList.add("hidden");loadCov();
+    }catch(x){prog(0,"✘ Fail: "+(x.code||x.message));toast("Fail: "+(x.code||x.message))}
+    bt.disabled=false;
+  };
+}
+
+// ---------- INBOX ----------
+function vMsg(){
+  const L=S.rpt,P=L.filter(r=>!(S.rps[r.id]||[]).length),H=L.filter(r=>(S.rps[r.id]||[]).length);
+  const head=(r,rs)=>`<div class="flex items-start justify-between gap-2"><div class="min-w-0"><div class="text-sm font-extrabold">${esc(r.name)}${r.cls?` <span class="text-[.65rem] mu">· Class ${esc(r.cls)}</span>`:""}</div><div class="text-[.62rem] text-cyan-300">${fdt(r.at)}</div></div><span class="text-[.65rem] font-bold px-2 py-0.5 rounded-full ${rs.length?"bg-emerald-400/15 text-emerald-300":"bg-amber-400/15 text-amber-300"}">${rs.length?"✅ Replied":"⏳ Pending"}</span></div><div class="mt-2 text-sm bg-white/5 rounded-xl px-3 py-2 break-words">${esc(r.msg)}</div>`;
+  return `<div class="text-[.7rem] mu mb-3">Students ke Help se aaye sawal. ${P.length?`<b class="text-amber-300">${P.length} reply baaki</b>`:`<b class="text-emerald-300">Sab reply ho gaye ✓</b>`}</div>`+
+  P.map(r=>`<div class="pn p-4 mb-3">${head(r,[])}<textarea id="rt_${r.id}" data-rt="${r.id}" class="inp mt-3" rows="2" maxlength="1000" placeholder="Reply likho...">${esc(S.rdraft[r.id]||"")}</textarea><div class="flex gap-2 mt-2"><button data-a="rsend" data-id="${r.id}" class="btn flex-1">↩️ Reply bhejo</button><button data-a="del" data-p="testReports/${r.id}" class="btnr">🗑</button></div></div>`).join("")+
+  (H.length?`<button type="button" data-a="rhist" class="w-full text-left text-xs font-bold bg-white/5 rounded-xl px-3 py-2.5 mb-3">🕘 History (${H.length}) ${S.rhOpen?"▲":"▼"}</button>${S.rhOpen?H.map(r=>{const rs=S.rps[r.id]||[];return `<div class="pn p-4 mb-3">${head(r,rs)}${rs.map(x=>`<div class="mt-2 text-sm bg-emerald-400/10 border border-emerald-400/20 rounded-xl px-3 py-2 break-words"><b class="text-emerald-300 text-xs">Aapka reply</b><br>${esc(x.t)}<div class="text-[.6rem] mu mt-0.5">${fdt(x.at)}</div></div>`).join("")}<button data-a="del" data-p="testReports/${r.id}" class="btnr mt-2">🗑 Delete thread</button></div>`}).join(""):""}`:"")+(!L.length?'<div class="text-center text-sm mu py-10">Abhi koi message nahi</div>':"");
+}
+
+// ---------- NOTIFY ----------
+const PRESETS=[["📅 Test band","Kal test band rahega","Sab students dhyan dein."],["🏆 Naya topper","Naya topper aaya!","Leaderboard dekhein aur aap bhi topper banein."],["🎁 Inaam","Topper inaam","Topper ko UPI ID daalna zaroori hai."],["🔧 Maintenance","Site maintenance","Thodi der ke liye site band rahegi."]];
+function vAnn(){
+  return `<div class="pn p-4"><div class="text-sm font-extrabold mb-2">New announcement</div><div class="flex gap-2 overflow-x-auto pb-2">${PRESETS.map((p,i)=>`<button data-a="preset" data-i="${i}" class="chip">${p[0]}</button>`).join("")}</div><input id="at" class="inp mb-2" maxlength="80" placeholder="Title"><textarea id="ab" class="inp" rows="3" maxlength="200" placeholder="Message"></textarea><div class="grid grid-cols-2 gap-2 mt-2"><label class="text-[.62rem] font-bold mu">Kab se (optional)<input id="afrom" type="datetime-local" class="inp mt-1"></label><label class="text-[.62rem] font-bold mu">Kab tak (optional)<input id="auntil" type="datetime-local" class="inp mt-1"></label></div><label class="flex items-center gap-2 text-xs mt-2"><input id="atg" type="checkbox" checked class="accent-indigo-500"> Telegram par bhi bhejo</label><button data-a="asend" class="btn w-full mt-3">📢 Send to all students</button><p class="text-[.65rem] mu mt-2">Students ko card dikhta hai jab site khuli ho (3 din tak). "Kab se" daaloge to us time par dikhega (student ka page khula ho), "Kab tak" ke baad nahi dikhega.</p></div>
+  <div class="sec">Recent</div>${S.ann.length?`<div class="pn overflow-hidden">${S.ann.map((a,i)=>`<div class="row items-start"><div class="flex-1 min-w-0"><div class="text-sm font-bold">${esc(a.title)}</div><div class="text-xs mu">${esc(a.body||a.text)}</div><div class="text-[.62rem] text-cyan-300 mt-0.5">${fdt(a.createdAt)}</div></div><button data-a="reann" data-id="${a.id}" class="btn2 !py-1">↻</button><button data-a="del" data-p="testAnnounce/${a.id}" class="btnr">🗑</button></div>`).join("")}</div>`:'<div class="text-xs mu">None yet</div>'}`;
+}
+
+// ---------- LIVE & GAMES ----------
+function vPlay(){
+  const L=liveList(),G=Object.entries(S.games||{}).sort((a,b)=>(b[1].updatedAt||0)-(a[1].updatedAt||0));
+  const stT={invite:"⏳ Invite",playing:"🎮 Khel rahe",done:"✅ Khatam"},win=g=>g.winner==="draw"?"Draw 🤝":g.winner==="x"?"Jeeta: "+g.xName:g.winner==="o"?"Jeeta: "+g.oName:"";
+  return `<div class="grid grid-cols-3 gap-3">${tile("🟢",L.length,"Online abhi","text-emerald-300")}${tile("📝",L.filter(x=>x.subject!=="Online").length,"Test de rahe","text-cyan-300")}${tile("🎮",G.filter(([,g])=>g.status==="playing").length,"Games chal rahe")}</div>
+  <div class="sec">Live bacche</div>${L.length?`<div class="pn overflow-hidden">${L.map(x=>`<div class="row"><div class="flex-1 min-w-0"><div class="text-sm font-bold truncate">${esc(x.name)}</div><div class="text-[.7rem] mu">${esc(clsL(String(x.cls)))} · ${x.subject==="Online"?"🟢 Online":x.subject==="In test"?"📝 Test de raha":"📝 "+esc(x.subject)} · ${fdt(x.startedAt)}</div></div><button class="btnr" data-a="del" data-p="testLive/${esc(x.id)}">Kick</button></div>`).join("")}</div><button class="btnr mt-2" data-a="wipe" data-p="testLive">Clear live</button>`:`<div class="pn p-4 text-xs mu text-center">Abhi koi live nahi</div>`}
+  <div class="sec">Tic Tac Toe games</div>${G.length?`<div class="pn overflow-hidden">${G.map(([k,g])=>`<div class="row"><div class="flex-1 min-w-0"><div class="text-sm font-bold truncate">${esc(g.xName)} ✕ vs ◯ ${esc(g.oName)}</div><div class="text-[.7rem] mu">${g.left?"🚪 Ek ne chhod diya":(stT[g.status]||esc(g.status))} ${esc(win(g))} · ${fdt(g.updatedAt||g.createdAt)}</div></div><button class="btnr" data-a="del" data-p="testGames/${esc(k)}">✕</button></div>`).join("")}</div><button class="btnr mt-2" data-a="wipe" data-p="testGames">Clear all games</button>`:`<div class="pn p-4 text-xs mu text-center">Koi game nahi</div>`}
+  <div class="sec">🏅 Game wins board</div><div id="gw" class="pn p-4 text-xs mu">Loading...</div><button class="btnr mt-2" data-a="wipe" data-p="testGameWins">Reset game wins</button>`;
+}
+async function loadGw(){const b=$("gw");if(!b)return;try{const v=(await get(ref(db,"testGameWins"))).val()||{};const a=Object.values(v).filter(x=>x&&x.name).sort((p,q)=>(q.w||0)-(p.w||0)).slice(0,10);b.innerHTML=a.map((x,i)=>`<div class="flex justify-between py-1 border-t border-white/5 first:border-0"><span>${i+1}. <b class="text-white">${esc(x.name)}</b> ${esc(clsL(String(x.cls||"")))}</span><b class="text-cyan-300">${x.w} jeet</b></div>`).join("")||"Abhi koi jeet nahi"}catch(e){b.textContent="Load fail"}}
+
+
+// ---------- CONTROLS (sound + site) ----------
+const SND_EV=[["start","▶️","Test shuru (button click)","koun-hai-re"],["q","❓","Naya sawaal aaye","kbc-question"],["timer","⏱","Timer (aakhri 10 second)","tick"],["low","😿","Score 50% se kam","sad meow"],["mid","😠","Score 50% – 74%","angry"],["win","🎉","Score 75%+ (rank 1 nahi)","default: koi nahi"],["top","👑","Rank No. 1","7 crore"]];
+const SND_DEF={start:"https://www.image2url.com/r2/default/audio/1789533453489-c8438b30-f9a1-41d1-9463-9140f231cdf2.mp3",q:"https://www.image2url.com/r2/default/audio/1789533412175-3495b1a8-ee7e-4b4d-a0d1-8e5bed2cb7f7.mp3",mid:"https://www.image2url.com/r2/default/audio/1789533314005-4a0b3c5e-e7b2-4809-b276-f4933c85e2c6.mp3",top:"https://www.image2url.com/r2/default/audio/1789533275690-b958b2a5-f50d-455a-b5bd-bd85859bbbda.mp3",low:"https://www.image2url.com/r2/default/audio/1789533495384-a663379e-b951-4a68-9c8f-2d130c593655.mp3",timer:"https://www.image2url.com/r2/default/audio/1795520775480-57873bda-3be5-49d8-98d8-3b2d4457984c.mp3"};
+const isOn=v=>!(v===false||v===0||v==="0"||v==="off"||v==="false");
+let _pv=null;
+function vCtl(){
+  const c=S.conf,s=c.snd||{},ev=s.ev||{},url=s.url||{},sOn=isOn(c.sound),nv=(x,d)=>(x===undefined||x===null||x==="")?d:Number(x);
+  const tgl=(on,p)=>`<button data-a="ctlTog" data-p="${p}" class="tog ${on?"on":""}" aria-label="toggle"></button>`;
+  const sl=(l,p,val,hint)=>`<label class="text-[.68rem] font-bold mu block mb-3">${l} <b class="text-indigo-300">${val}%</b><input type="range" min="0" max="100" step="5" value="${val}" data-p="${p}" data-lo="0" data-hi="100" class="w-full mt-1" style="accent-color:#6366f1" oninput="this.previousElementSibling.textContent=this.value+'%'">${hint?`<span class="block text-[.6rem] font-normal mt-0.5">${hint}</span>`:""}</label>`;
+  const evRows=SND_EV.map(([k,ic,l,sub])=>{const on=ev[k]!==false&&isOn(ev[k]);return `<div class="rounded-xl bg-white/5 p-3 mb-2"><div class="flex items-center gap-3"><div class="text-xl">${ic}</div><div class="flex-1 min-w-0"><div class="text-[.8rem] font-extrabold">${l}</div><div class="text-[.62rem] mu">${sub}</div></div>${tgl(on,"snd/ev/"+k)}</div><div class="flex gap-1.5 mt-2"><input id="u_${k}" class="inp" style="font-size:.7rem" inputmode="url" autocapitalize="off" data-p="snd/url/${k}" data-u="1" placeholder="${SND_DEF[k]?"Default awaaz (apna https:// mp3 link daalo)":"https:// mp3 link (khaali = koi awaaz nahi)"}" value="${esc(url[k]||"")}"><button class="btn2" data-a="sndPlay" data-k="${k}" aria-label="play">▶</button><button class="btnr" data-a="sndReset" data-k="${k}" aria-label="default">↺</button></div></div>`}).join("");
+  const mid=nv(s.mid,50),win=nv(s.win,75),qs=nv(c.qSec,45),maint=!!c.maint;
+  return `<div class="pn p-4 mb-3"><div class="flex items-center gap-3"><div class="text-3xl">${sOn?"🔊":"🔇"}</div><div class="flex-1"><div class="text-sm font-extrabold">Sound (master)</div><div class="text-[.7rem] mu">Poori website ki saari awaaz ek saath ON / OFF. Turant sab students par lagu.</div></div>${tgl(sOn,"sound")}</div><div class="text-[.65rem] mu mt-2">Status: <b class="${sOn?"text-emerald-300":"text-rose-300"}">${sOn?"CHALU":"BAND"}</b></div></div>
+  <div class="pn p-4 mb-3"><div class="text-sm font-extrabold mb-2">⚡ Quick presets</div><div class="grid grid-cols-2 gap-2"><button class="btn2" data-a="sndPreset" data-m="all">🔊 Sab chalu</button><button class="btn2" data-a="sndPreset" data-m="fx">🎵 Music band, effects chalu</button><button class="btn2" data-a="sndPreset" data-m="mute">🔇 Sab band</button><button class="btnr" data-a="sndPreset" data-m="reset">↺ Sab default</button></div></div>
+  <div class="pn p-4 mb-3"><div class="flex items-center gap-3 mb-2"><div class="text-xl">🎵</div><div class="flex-1"><div class="text-sm font-extrabold">Background music</div><div class="text-[.7rem] mu">Jab tak mp3 link nahi daaloge, music nahi chalega.</div></div>${tgl(s.bg!==false&&isOn(s.bg),"snd/bg")}</div><div class="flex gap-1.5"><input id="u_bg" class="inp" style="font-size:.7rem" inputmode="url" autocapitalize="off" data-p="snd/bgUrl" data-u="1" placeholder="https:// music mp3 link" value="${esc(s.bgUrl||"")}"><button class="btn2" data-a="sndPlay" data-k="bg" aria-label="play">▶</button></div></div>
+  <div class="pn p-4 mb-3"><div class="text-sm font-extrabold mb-3">🎚 Volume</div>${sl("Effects ki awaaz","snd/vol",nv(s.vol,100),"Start / sawaal / timer / result ki awaaz")}${sl("Music ki awaaz","snd/bgVol",nv(s.bgVol,90))}${sl("Effect bajte waqt music kitni dheemi","snd/duck",nv(s.duck,22),"Chhota number = music zyada dheemi")}</div>
+  <div class="pn p-4 mb-3"><div class="text-sm font-extrabold mb-1">🔔 Har awaaz alag se</div><div class="text-[.7rem] mu mb-3">Toggle se ek awaaz band karo, ▶ se sunke dekho, link badal kar apni awaaz lagao, ↺ se default.</div>${evRows}</div>
+  <div class="pn p-4 mb-3"><div class="text-sm font-extrabold mb-1">🎯 Score limits (kaun si awaaz kab)</div><div class="text-[.7rem] mu mb-3">Neeche wali limit se kam = sad awaaz. Ooper wali limit ya zyada = jeet ki awaaz. Beech me = angry awaaz.</div><div class="grid grid-cols-2 gap-2"><label class="text-[.65rem] font-bold mu">Sad awaaz (% se kam)<input type="number" min="0" max="100" step="1" inputmode="numeric" value="${mid}" data-p="snd/mid" data-lo="0" data-hi="100" class="inp mt-1"></label><label class="text-[.65rem] font-bold mu">Jeet awaaz (% ya zyada)<input type="number" min="0" max="100" step="1" inputmode="numeric" value="${win}" data-p="snd/win" data-lo="0" data-hi="100" class="inp mt-1"></label></div></div>
+  <div class="pn p-4 mb-3"><div class="text-sm font-extrabold mb-3">🎛 Website controls</div><div class="flex items-center gap-3 mb-3"><div class="text-xl">🎊</div><div class="flex-1"><div class="text-[.8rem] font-extrabold">Confetti / celebration</div><div class="text-[.62rem] mu">Achhe score par udne wale confetti</div></div>${tgl(isOn(c.confetti),"confetti")}</div><div class="flex items-center gap-3 mb-3"><div class="text-xl">🔁</div><div class="flex-1"><div class="text-[.8rem] font-extrabold">Sawaal ghumao (repeat)</div><div class="text-[.62rem] mu">Kam sawaal hon to wahi sawaal naye order me ghoom kar poore 50 ho jaate hain</div></div>${tgl(c.cycle!==false,"cycle")}</div><label class="text-[.65rem] font-bold mu block">Har sawaal ka time (seconds, 10 – 300)<input type="number" min="10" max="300" step="5" inputmode="numeric" value="${qs}" data-p="qSec" data-lo="10" data-hi="300" class="inp mt-1"></label><div class="text-[.6rem] mu mt-1">Naye sawaalon par lagu. Abhi chal rahe test me purana time hi rahega.</div><label class="text-[.65rem] font-bold mu block mt-3">Maths ke har sawaal ka time (seconds, 10 – 300) — 75 = 1 min 15 sec<input type="number" min="10" max="300" step="5" inputmode="numeric" value="${nv((c.subSec||{}).Maths,75)}" data-p="subSec/Maths" data-lo="10" data-hi="300" class="inp mt-1"></label></div>
+  <div class="pn p-4 mb-3"><div class="text-sm font-extrabold mb-1">🔐 Firebase Rules (edit karke update)</div>${rulesPending()?'<div class="rounded-xl bg-rose-500/15 border border-rose-400/40 text-rose-200 text-[.72rem] font-bold p-2.5 mb-2">🔴 Website ke naye rules aaye hain — neeche ⚡ Auto update dabao</div>':""}<div class="text-[.7rem] mu mb-2"><b>Website upload ke saath <code>firebase-rules.json</code> bhi upload karo</b> — admin kholte hi naye rules apne aap pakad leta hai. Neeche rules me jo badalna ho badlo (naya rule jodo), phir <b>⚡ Auto update</b> dabao. Google login (project owner) maangega, purane rules ka backup download hoga. Admin UID hatane par update ruk jaata hai.</div><div class="rounded-xl border border-indigo-400/30 bg-indigo-500/5 p-3 mb-3"><div class="text-[.8rem] font-extrabold mb-1">➕ Naya rule jodo</div><div class="text-[.62rem] mu mb-2">Sirf naye hisse ka rule likho. "Jodo" dabane par neeche ke bade box me apne aap jud jaata hai, phir ⚡ Auto update dabao.</div><label class="text-[.65rem] font-bold mu block">Path (jaise testNotes ya testNotes/$id)<input data-newpath="1" class="inp mt-1" placeholder="testNotes" autocapitalize="off" spellcheck="false"></label><div class="text-[.65rem] font-bold mu mt-2 mb-1">Jaldi bharo:</div><div class="flex flex-wrap gap-1.5 mb-2"><button class="btn2" data-a="rulePreset" data-pr="adm">Admin likhe · login padhe</button><button class="btn2" data-a="rulePreset" data-pr="login">Login wale likhe/padhe</button><button class="btn2" data-a="rulePreset" data-pr="pub">Sab padhe · admin likhe</button></div><textarea data-newrule="1" spellcheck="false" class="inp" style="font-family:ui-monospace,monospace;font-size:.65rem;height:90px;white-space:pre" placeholder='{".read":"auth != null",".write":"auth != null"}'></textarea><button class="btn flex-1 mt-2 w-full" data-a="ruleAdd">➕ Rules me jodo</button></div><textarea data-rules="1" spellcheck="false" class="inp" style="font-family:ui-monospace,monospace;font-size:.62rem;line-height:1.35;height:260px;white-space:pre;overflow:auto">${esc(rulesDraft())}</textarea><div class="flex flex-wrap gap-2 mt-2"><button class="btn flex-1" data-a="rulesPush">⚡ Auto update</button><button class="btn2 flex-1" data-a="rulesSync">🔄 Website se lao</button><button class="btn2 flex-1" data-a="rulesLoad">⬇️ Firebase se lao</button></div><div class="flex flex-wrap gap-2 mt-2"><button class="btn2 flex-1" data-a="rulesCopy">📋 Copy</button><button class="btn2 flex-1" data-a="rulesReset">↩ Default</button><a class="btn2 flex-1 text-center" target="_blank" rel="noopener" href="https://console.firebase.google.com/project/amritt-editon/database">Console</a></div></div> <div class="pn p-4 mb-3"><div class="flex items-center gap-3"><div class="flex-1"><div class="text-sm font-extrabold">🛠 Maintenance mode</div><div class="text-[.7rem] mu">Site band karo. Students ko neeche wala message dikhega.</div></div><button data-a="maint" class="tog ${maint?"on":""}" aria-label="toggle"></button></div><input id="mmsg" class="inp mt-3" placeholder="Student ko dikhne wala message" value="${esc(c.maintMsg||"Site thodi der ke liye band hai. Jaldi wapas aayenge!")}"><button class="btn2 mt-2" data-a="maintMsg">Save message</button><div class="text-[.65rem] mu mt-2">Status: <b class="${maint?"text-rose-300":"text-emerald-300"}">${maint?"BAND":"CHALU"}</b></div></div>`;
+}
+const ctlSave=async(obj,lbl)=>{try{await update(ref(db,"testConfig"),obj);toast("Saved ✓");tg("🎛 <b>Control</b>\n"+tgx(lbl))}catch(e){toast("Failed: "+(e.code||e.message))}};
+
+// ---------- CONTROLS 2: features, open/close, limits, block, reports, certificates ----------
+const FEATS=[["play","🎮","Tic Tac Toe game","Students ko game tab dikhe ya nahi"],["lb","🏆","Leaderboard / Toppers tab","Band karoge to sirf Students tab dikhega"],["showAns","✅","Test ke baad answers dikhana","Result par Review button"],["shuf","🔀","Sawaal shuffle","Har bache ko alag order"],["shufOpt","🔤","Options shuffle","A/B/C/D ki jagah badalna"],["village","📍","Village ka box (bachon ke form mein)","Band karoge to naye bache gaon nahi daal payenge. Purana gaon aapko dikhta rahega"],["certAuto","🏅","Topper ko auto certificate (PNG)","Band karoge to khud download nahi hoga, sirf button rahega"],["tgDaily","📊","Roz ki Telegram summary","Shaam ko auto (jab admin page khula ho)"],["tgWeekly","🗓","Hafte ki Telegram summary","Ravivaar shaam ko auto"]];
+const tglb=(on,p)=>`<button data-a="ctlTog" data-p="${p}" class="tog ${on?"on":""}" aria-label="toggle"></button>`;
+const cmpR=(a,b)=>(b.score/b.total-a.score/a.total)||((a.timeMs||1e12)-(b.timeMs||1e12))||((a.createdAt||0)-(b.createdAt||0));
+function blRows(){
+  const B=S.blk||{},q=(S.blq||"").trim().toLowerCase(),ids=Object.keys(B);
+  const row=(id,n,c,bl)=>`<div class="row"><div class="flex-1 min-w-0"><div class="text-sm font-bold truncate">${esc(n)}</div><div class="text-[.65rem] mu">${esc(clsL(c))}${bl?' · <b class="text-rose-300">BLOCKED</b>':""}</div></div><button class="${bl?"btn2":"btnr"}" data-a="${bl?"unblk":"blk"}" data-id="${esc(id)}" data-n="${esc(n)}" data-c="${esc(c)}">${bl?"Unblock":"Block"}</button></div>`;
+  let h=ids.length?`<div class="text-[.65rem] font-bold mu mb-1">Blocked (${ids.length})</div><div class="pn overflow-hidden mb-3">${ids.map(id=>row(id,B[id].name||id,B[id].cls||"",true)).join("")}</div>`:"";
+  if(q){const m=S.stu.filter(s=>!B[s.id]&&String(s.name).toLowerCase().includes(q)).slice(0,25);h+=m.length?`<div class="pn overflow-hidden">${m.map(s=>row(s.id,s.name,s.cls,false)).join("")}</div>`:'<div class="text-xs mu">Koi student nahi mila</div>'}
+  else if(!ids.length)h='<div class="text-xs mu">Naam likho aur Block dabao.</div>';
+  return h;
+}
+function topGroups(){
+  const g={};S.res.filter(r=>Number(r.total)>0&&r.subject).forEach(r=>{(g[r.cls+"|"+r.subject]=g[r.cls+"|"+r.subject]||[]).push(r)});
+  const out=[];Object.keys(g).forEach(k=>{const seen=new Set();let rk=0;g[k].slice().sort(cmpR).forEach(r=>{const n=nk2(r.name);if(seen.has(n)||rk>=3)return;seen.add(n);rk++;out.push({r,rank:rk})})});
+  return out.sort((a,b)=>(Number(a.r.cls)-Number(b.r.cls))||String(a.r.subject).localeCompare(b.r.subject)||a.rank-b.rank);
+}
+function vCtl2(){
+  const c=S.conf,nv=(x,d)=>(x===undefined||x===null||x==="")?d:x,off=c.offSub||{},offC=c.offCls||{},w=c.win||{},ns=c.negSub||{},gl=c.negMark!=null&&c.negMark!==""?Number(c.negMark):0.25;
+  const chip=(p,closed,l)=>`<button data-a="ctlOff" data-p="${p}" class="chip ${closed?"":"on"}">${closed?"✕":"✓"} ${l}</button>`;
+  const feats=FEATS.map(([k,ic,l,s])=>`<div class="flex items-center gap-3 mb-3"><div class="text-xl">${ic}</div><div class="flex-1"><div class="text-[.8rem] font-extrabold">${l}</div><div class="text-[.62rem] mu">${s}</div></div>${tglb(isOn(c[k]),k)}</div>`).join("");
+  const topG=topGroups(),cOpt=CLASSES.map(x=>`<option value="${x}">Class ${x}</option>`).join(""),sOpt=SUBS_ALL.map(x=>`<option>${x}</option>`).join("");
+  return `<div class="sec mt-4">⚙️ Website ke options</div>
+  <div class="pn p-4 mb-3"><div class="text-sm font-extrabold mb-3">🧩 Features on / off</div>${feats}</div>
+  <div class="pn p-4 mb-3"><div class="text-sm font-extrabold mb-1">🔒 Subject / Class kholo – band karo</div><div class="text-[.7rem] mu mb-3">✓ = khula, ✕ = band. Band subject ya class ka bacha test start nahi kar payega.</div><div class="text-[.65rem] font-bold mu mb-1">Subjects</div><div class="flex flex-wrap gap-2 mb-3">${SUBS_ALL.map(s=>chip("offSub/"+s,!!off[s],s)).join("")}</div><div class="text-[.65rem] font-bold mu mb-1">Classes</div><div class="flex flex-wrap gap-2">${CLASSES.map(x=>chip("offCls/"+x,!!offC[x],"Class "+x)).join("")}</div></div>
+  <div class="pn p-4 mb-3"><div class="flex items-center gap-3 mb-2"><div class="text-xl">⏰</div><div class="flex-1"><div class="text-sm font-extrabold">Test ka time window</div><div class="text-[.7rem] mu">Sirf is time (IST) ke beech test khulenge. Jaise shaam 5 se 8.</div></div>${tglb(!!w.on&&isOn(w.on),"win/on")}</div><div class="grid grid-cols-2 gap-2"><label class="text-[.65rem] font-bold mu">Se<input type="time" class="inp mt-1" data-p="win/from" data-tm="1" value="${esc(nv(w.from,"17:00"))}"></label><label class="text-[.65rem] font-bold mu">Tak<input type="time" class="inp mt-1" data-p="win/to" data-tm="1" value="${esc(nv(w.to,"20:00"))}"></label></div></div>
+  <div class="pn p-4 mb-3"><div class="text-sm font-extrabold mb-3">🚦 Limits</div><div class="grid grid-cols-2 gap-2"><label class="text-[.65rem] font-bold mu">Ek bacha roz kitne test (0 = limit nahi)<input type="number" min="0" max="50" step="1" inputmode="numeric" class="inp mt-1" data-p="dayLim" data-lo="0" data-hi="50" value="${nv(c.dayLim,0)}"></label><label class="text-[.65rem] font-bold mu">Tab chhodne par auto-submit (baar)<input type="number" min="1" max="10" step="1" inputmode="numeric" class="inp mt-1" data-p="maxLeave" data-lo="1" data-hi="10" value="${nv(c.maxLeave,2)}"></label></div></div>
+  <div class="pn p-4 mb-3"><div class="text-sm font-extrabold mb-1">➖ Subject-wise negative marking</div><div class="text-[.7rem] mu mb-3">Khaali chhodo to upar wali settings ka common value (${gl}) lagega.</div><div class="grid grid-cols-2 gap-2">${SUBS_ALL.map(s=>`<label class="text-[.65rem] font-bold mu">${s}<input type="number" min="0" max="5" step="0.05" inputmode="decimal" class="inp mt-1" data-p="negSub/${s}" data-opt="1" data-lo="0" data-hi="5" placeholder="${gl}" value="${ns[s]!=null?esc(ns[s]):""}"></label>`).join("")}</div></div>
+  <div class="pn p-4 mb-3"><div class="text-sm font-extrabold mb-3">🎨 Theme aur announcement bar</div><div class="grid grid-cols-2 gap-3 mb-3"><div><div class="text-[.65rem] font-bold mu mb-1">Website ka rang</div><div class="flex gap-1.5"><input type="color" data-p="accent" data-c="1" value="${esc(c.accent||"#ff3b30")}" style="width:56px;height:38px;border:0;background:none"><button class="btn2" data-a="ctlNull" data-p="accent">Default</button></div></div><div><div class="text-[.65rem] font-bold mu mb-1">Announcement bar ka rang</div><div class="flex gap-1.5"><input type="color" data-p="annBg" data-c="1" value="${esc(c.annBg||"#4f46e5")}" style="width:56px;height:38px;border:0;background:none"><button class="btn2" data-a="ctlNull" data-p="annBg">Default</button></div></div></div><div class="mb-3"><div class="text-[.65rem] font-bold mu mb-1">🎨 Ready themes (ek tap mein, rang + announcement bar)</div><div class="flex flex-wrap gap-1.5">${THEMES_A.map(([k,l,ac])=>`<button class="chip" data-a="setTheme" data-k="${k}" style="border:2px solid ${c.theme===k?ac:"transparent"}"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${ac};margin-right:5px"></span>${l}</button>`).join("")}<button class="btn2" data-a="ctlNull" data-p="theme">Default</button></div><div class="text-[.6rem] mu mt-1">Theme chunne par purane custom rang hat jayenge. Chaho to uske baad neeche rang alag se badal sakte ho.</div></div><div class="mb-3"><div class="text-[.65rem] font-bold mu mb-1">🔔 Notification / announcement ka style</div><select class="inp" data-p="notif" data-n="1"><option value="">Classic (rangeen bar)</option>${NOTIFS_A.slice(1).map(([k,l])=>`<option value="${k}" ${c.notif===k?"selected":""}>${l}</option>`).join("")}</select></div><div class="mb-3"><div class="text-[.65rem] font-bold mu mb-1">Website ka font</div><div class="flex gap-1.5"><select class="inp" data-p="font" data-f="1"><option value="">Default (Poppins)</option>${FONTS.map(f=>`<option ${c.font===f?"selected":""}>${f}</option>`).join("")}</select><button class="btn2" data-a="ctlNull" data-p="font">Default</button></div></div><label class="text-[.65rem] font-bold mu block">Announcement kitni der dikhe (seconds, 3 – 60)<input type="number" min="3" max="60" step="1" inputmode="numeric" class="inp mt-1" data-p="annSec" data-lo="3" data-hi="60" value="${nv(c.annSec,12)}"></label><div class="text-[.6rem] mu mt-1">Website ka rang buttons, progress aur highlights par lagta hai. Test ke beech ka hara rang waisa hi rehta hai.</div></div>
+  <div class="pn p-4 mb-3"><div class="text-sm font-extrabold mb-1">🚫 Student block</div><div class="text-[.7rem] mu mb-2">Block kiya hua bacha test nahi de payega.</div><input id="blq" class="inp mb-3" placeholder="Student ka naam dhundho..." value="${esc(S.blq||"")}"><div id="blList">${blRows()}</div></div>
+  <div class="sec mt-4">📤 Reports aur certificate</div>
+  <div class="pn p-4 mb-3"><div class="text-sm font-extrabold mb-2">📑 Results download / report</div><div class="grid grid-cols-2 gap-2 mb-2"><select id="rc" class="inp"><option value="">All classes</option>${cOpt}</select><select id="rs" class="inp"><option value="">All subjects</option>${sOpt}</select><label class="text-[.62rem] font-bold mu">Se<input id="rf" type="date" class="inp mt-1"></label><label class="text-[.62rem] font-bold mu">Tak<input id="rt" type="date" class="inp mt-1"></label></div><div class="grid grid-cols-2 gap-2"><button class="btn" data-a="repCsv">⬇ Results CSV</button><button class="btn2" data-a="repCls">📈 Class report (CSV)</button><button class="btn2" data-a="repPdf">🖨 Class report (PDF)</button><button class="btn2" data-a="repWeek">📨 Weekly summary bhejo</button></div><div class="text-[.6rem] mu mt-2">PDF: naya page khulega, wahan "Save as PDF" chuno.</div></div>
+  <div class="pn p-4 mb-3"><div class="text-sm font-extrabold mb-1">🏅 Topper certificate</div><div class="text-[.7rem] mu mb-2">Har class + subject ke top 3 bache. Chuno aur PNG / PDF banao, ya seedha Telegram par bhejo.</div><select id="cs" class="inp mb-2">${topG.length?topG.map(o=>`<option value="${esc(o.r.id)}">#${o.rank} · ${esc(o.r.name)} · ${esc(clsL(o.r.cls))} · ${esc(o.r.subject)} ${o.r.score}/${o.r.total}</option>`).join(""):'<option value="">Abhi koi result nahi</option>'}</select><div class="grid grid-cols-3 gap-2"><button class="btn" data-a="certPng">⬇ PNG</button><button class="btn2" data-a="certPdf">🖨 PDF</button><button class="btn2" data-a="certTg">📨 Telegram</button></div><div class="grid grid-cols-3 gap-2 mt-2"><button class="btn" data-a="socShare">📤 Share</button><button class="btn2" data-a="socPng">📣 Social PNG</button><button class="btn2" data-a="socCap">📝 Caption copy</button></div></div>`;
+}
+function csvCell(v){v=String(v==null?"":v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function repRows(){
+  const c=$("rc").value,s=$("rs").value,f=$("rf").value?new Date($("rf").value+"T00:00:00").getTime():0,t=$("rt").value?new Date($("rt").value+"T23:59:59").getTime():Infinity;
+  return S.res.filter(r=>(!c||String(r.cls)===c)&&(!s||r.subject===s)&&(r.createdAt||0)>=f&&(r.createdAt||0)<=t);
+}
+function clsReport(R){
+  const g={};R.filter(r=>Number(r.total)>0).forEach(r=>{const k=r.cls+"|"+(r.subject||"?");(g[k]=g[k]||[]).push(r)});
+  return Object.keys(g).sort((a,b)=>(Number(a.split("|")[0])-Number(b.split("|")[0]))||a.localeCompare(b)).map(k=>{const L=g[k],[cl,sb]=k.split("|"),b=L.slice().sort(cmpR)[0];return{cls:cl,sub:sb,tests:L.length,stu:new Set(L.map(r=>nk2(r.name))).size,avg:Math.round(L.reduce((s,r)=>s+pct(r),0)/L.length),top:b.name,topS:b.score+"/"+b.total,topT:ftm(b.timeMs)}});
+}
+function openPrint(title,html,extra){
+  const w=window.open("","_blank");if(!w)return toast("Popup block hai — allow karo");
+  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)}</title><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"><style>body{font-family:Inter,'Noto Sans Devanagari',sans-serif;padding:24px;color:#111}table{border-collapse:collapse;width:100%;font-size:12px}th,td{border:1px solid #bbb;padding:5px 8px;text-align:left}th{background:#eef}h1{font-size:20px;margin:0 0 4px}.np{margin-top:16px}${extra||""}@media print{.np{display:none}body{padding:0}}</style></head><body>${html}<p class="np"><button onclick="print()" style="padding:10px 18px;font-size:14px">🖨 Print / Save as PDF</button></p></body></html>`);
+  w.document.close();setTimeout(()=>{try{w.focus();w.print()}catch(e){}},1200);
+}
+async function loadCertFonts() {
+  try {
+    if (!document.getElementById("certFonts")) {
+      const l = document.createElement("link"); l.id = "certFonts"; l.rel = "stylesheet";
+      l.href = "https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700;800&family=Kaushan+Script&display=swap";
+      document.head.appendChild(l);
+      await new Promise(r => { l.onload = r; l.onerror = r; setTimeout(r, 4000); });
+    }
+    await Promise.all([document.fonts.load("800 60px Poppins"), document.fonts.load("500 30px Poppins"), document.fonts.load("700 30px Poppins"), document.fonts.load("60px 'Kaushan Script'")]);
+  } catch (e) {}
+}
+function certHtml(r,rank){
+  const st=stuMap().get(nk2(r.name)+"|"+r.cls),C=rank===1?["#fde68a","#f59e0b","#fbbf24","🥇"]:rank===2?["#f3f4f6","#9ca3af","#e5e7eb","🥈"]:["#fed7aa","#ea580c","#fdba74","🥉"];
+  const ph=st&&st.photo?`<img src="${esc(st.photo)}" style="width:150px;height:150px;border-radius:50%;object-fit:cover;border:6px solid ${C[1]};display:block;margin:0 auto;box-shadow:0 0 30px ${C[1]}">`:`<div style="width:150px;height:150px;border-radius:50%;background:#7f1d1d;color:${C[0]};font:800 64px Poppins,sans-serif;line-height:150px;text-align:center;border:6px solid ${C[1]};margin:0 auto">${esc((r.name||"?")[0].toUpperCase())}</div>`;
+  const d=new Date(r.createdAt||Date.now()).toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"});
+  return `<div id="certBox" style="width:1000px;height:700px;box-sizing:border-box;padding:22px;background:radial-gradient(circle at 50% 0%,#6b0f0f,#14060a 55%,#000);font-family:Poppins,'Noto Sans Devanagari',sans-serif;color:#e5e7eb"><div style="height:100%;box-sizing:border-box;border:4px solid ${C[1]};outline:2px solid ${C[1]};outline-offset:-14px;padding:26px 50px;text-align:center"><div style="font-size:14px;font-weight:700;letter-spacing:.4em;color:${C[2]}">AMRIT TIWARI TEST</div><div style="font:64px 'Kaushan Script',cursive;color:${C[1]};text-shadow:0 0 22px #ef4444;margin:4px 0 0">Certificate of Achievement</div><div style="font-size:14px;color:#d1d5db;margin-bottom:12px">is proudly presented to</div>${ph}<div style="font:84px/1.1 'Kaushan Script',cursive;color:#fff7d6;text-shadow:0 0 22px ${C[1]};margin:12px 0 2px;word-break:break-word">${esc(r.name)}</div><div style="font-size:24px;font-weight:800;color:#ef4444;text-shadow:0 0 14px #ef4444">${C[3]} RANK #${rank} ${C[3]}</div><div style="font-size:18px;margin-top:8px;color:#e5e7eb">${esc(clsL(r.cls))} · ${esc(r.subject)} · <b>${r.score}/${r.total}</b> (${pct(r)}%)${r.timeMs?" · Time "+esc(ftm(r.timeMs)):""}</div><div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:24px;padding:0 20px"><div style="font-size:14px;color:#9ca3af">${esc(d)}</div><div style="text-align:center"><div style="font:40px 'Kaushan Script',cursive;color:${C[2]};text-shadow:0 0 12px ${C[1]}">Amrit Tiwari</div><div style="border-top:2px solid ${C[1]};font-size:12px;color:#9ca3af;padding-top:3px;width:190px">Founder</div></div></div></div></div>`;
+}
+function certPick(){const id=$("cs").value,o=topGroups().find(x=>x.r.id===id);if(!o){toast("Pehle certificate chuno");return null}return o}
+function socHtml(r,rank){
+  const st=stuMap().get(nk2(r.name)+"|"+r.cls),m=rank===1?"🥇":rank===2?"🥈":"🥉",ph=st&&st.photo?`<img src="${esc(st.photo)}" style="width:300px;height:300px;border-radius:50%;object-fit:cover;border:10px solid #fbbf24;display:block;margin:0 auto;box-shadow:0 0 50px #f59e0b">`:`<div style="width:300px;height:300px;border-radius:50%;background:#7f1d1d;color:#fde68a;font:800 130px Poppins,sans-serif;line-height:300px;text-align:center;margin:0 auto;border:10px solid #fbbf24">${esc((r.name||"?")[0].toUpperCase())}</div>`;
+  return `<div style="width:1080px;height:1080px;box-sizing:border-box;padding:60px;background:radial-gradient(circle at 50% 0%,#7f1d1d,#14060a 60%,#000);font-family:Poppins,'Noto Sans Devanagari',sans-serif;color:#fff;text-align:center;border:10px solid #f59e0b"><div style="font-size:26px;font-weight:700;letter-spacing:.4em;color:#fde68a">AMRIT TIWARI TEST</div><div style="font:96px 'Kaushan Script',cursive;color:#f59e0b;text-shadow:0 0 28px #ef4444;margin:14px 0 26px">${m} Rank #${rank} ${m}</div>${ph}<div style="font:110px/1.1 'Kaushan Script',cursive;color:#fff7d6;text-shadow:0 0 28px #f59e0b;margin:30px 0 8px;word-break:break-word">${esc(r.name)}</div><div style="font-size:36px;font-weight:600;color:#fca5a5">${esc(clsL(r.cls))} · ${esc(r.subject)}</div><div style="font-size:92px;font-weight:800;color:#fbbf24;margin-top:12px;text-shadow:0 0 24px #ef4444">${r.score}/${r.total}</div><div style="font-size:28px;color:#d1d5db;margin-top:4px">${pct(r)}%${r.timeMs?" · "+esc(ftm(r.timeMs)):""}</div><div style="font-size:26px;margin-top:34px;color:#fde68a;font-weight:600">Aap bhi test do aur topper bano 🔥</div></div>`;
+}
+async function certCanvas(o,mode){
+  if(!window.html2canvas){toast("Certificate tool load nahi hua, internet check karo");return null}
+  const h=document.createElement("div");h.style.cssText="position:fixed;left:-12000px;top:0;z-index:-1";h.innerHTML=mode==="soc"?socHtml(o.r,o.rank):certHtml(o.r,o.rank);document.body.appendChild(h);
+  try{await loadCertFonts();try{await document.fonts.ready}catch(e){}await new Promise(r=>setTimeout(r,300));return await html2canvas(h.firstChild,{scale:2,backgroundColor:"#000000",useCORS:true})}catch(e){toast("Certificate nahi bana");return null}finally{h.remove()}
+}
+function tgWeeklyText(){
+  const since=Date.now()-7*864e5,R=S.res.filter(r=>(r.createdAt||0)>=since),av=a=>a.length?Math.round(a.reduce((s,r)=>s+pct(r),0)/a.length):0;
+  const top=R.filter(r=>Number(r.total)>0).sort(cmpR),seen=new Set(),tp=[];top.forEach(r=>{const n=nk2(r.name)+"|"+r.cls;if(!seen.has(n)&&tp.length<3){seen.add(n);tp.push(r)}});
+  const sb=SUBS.map(x=>{const q=R.filter(r=>r.subject===x);return q.length?tgx(x)+": <b>"+av(q)+"%</b> ("+q.length+")":null}).filter(Boolean);
+  return "\u{1F5D3} <b>Hafte ki summary</b> (pichhle 7 din)\n\u{1F4DD} Tests: <b>"+R.length+"</b>\n\u{1F465} Active students: <b>"+new Set(R.map(r=>nk2(r.name)+"|"+r.cls)).size+"</b>\n\u{1F195} Naye students: <b>"+S.stu.filter(s=>(s.createdAt||0)>=since).length+"</b>\n\u{1F4C8} Average: <b>"+av(R)+"%</b>\n\u{1F6A9} Flagged: <b>"+R.filter(r=>(r.leaves||0)>=3).length+"</b>"+(sb.length?"\n\u{1F4DA} "+sb.join(" \u00B7 "):"")+(tp.length?"\n\u{1F3C6} "+tp.map((r,i)=>(i+1)+". "+tgx(r.name)+" ("+tgx(clsL(r.cls))+", "+tgx(r.subject)+" "+r.score+"/"+r.total+")").join(" | "):"")+"\n\u{1F552} "+tgNow();
+}
+function tgWeekly(){
+  if(S.conf.tgWeekly===false)return;
+  try{const ist=new Date(Date.now()+19800000);if(ist.getUTCDay()!==0||ist.getUTCHours()<TG_SUM_HOUR||!S.res.length)return;
+    const day=ist.toISOString().slice(0,10),lk="tg_wk_"+day;try{if(localStorage.getItem(lk))return}catch(e){}
+    const done=()=>{try{localStorage.setItem(lk,"1")}catch(e){}};
+    runTransaction(ref(db,"testBotMeta/weeklyDate"),cur=>cur===day?undefined:day).then(r=>{done();if(r.committed)tgText(tgWeeklyText())}).catch(()=>{done();tgText(tgWeeklyText())});
+  }catch(e){}
+}
+
+// ---------- TOOLS ----------
+let pinUnlocked=false;
+function vTool(){
+  const s=visStats(),c=S.conf,maint=!!c.maint,pinSet=!!localStorage.getItem("adm_pin");
+  const tl=(i,n,l,sub)=>`<div class="rounded-xl bg-white/5 p-3"><div>${i}</div><div class="text-2xl font-extrabold text-indigo-300">${n}</div><div class="text-[.68rem] mu font-semibold">${l}</div><div class="text-[.6rem] mu">${sub||""}</div></div>`;
+  return `<div class="pn p-4 mb-3"><div class="text-sm font-extrabold mb-1">🛠 Fix data</div><div class="text-[.7rem] mu mb-2">Jis bache ka result save nahi hua (Telegram par "Result SAVE nahi hua" aaya), use yahan se save karo. Telegram ke messages paste karo, baaki sab auto.</div><button class="btn w-full" data-a="fixOpen">🛠 Fix data kholo</button></div>
+  <div class="pn p-4 mb-3"><div class="text-sm font-extrabold mb-2">👁 Website visitors</div><div class="grid grid-cols-2 gap-2 mb-3">${tl("📅",s.tu,"Aaj",s.to+" baar open")}${tl("🕓",s.yu,"Kal",s.yo+" baar")}${tl("🗓",s.w,"Pichhle 7 din","log-din")}${tl("👥",s.u,"Total",s.o+" baar open")}</div><button class="btn2 w-full" data-a="visSend">📨 Bot par bhejo</button></div>
+  <div class="pn p-4 mb-3"><div class="text-sm font-extrabold mb-1">📝 Test settings</div><div class="text-[.7rem] mu mb-3">Har test mein kitne sawaal aur galat jawab par kitne marks katenge. Skip kiye sawaal par katauti nahi. Naye tests par turant lagu; purane results waise hi rahenge.</div><div class="grid grid-cols-2 gap-2 mb-2"><label class="text-[.65rem] font-bold mu">Sawaal per test (5-100)<input id="qsN" type="number" min="5" max="100" step="1" inputmode="numeric" value="${Number(c.qCount)>=5?Math.round(Number(c.qCount)):50}" class="inp mt-1"></label><label class="text-[.65rem] font-bold mu">Negative marks / galat (0 = off)<input id="qsG" type="number" min="0" max="5" step="0.05" inputmode="decimal" value="${c.negMark!=null&&c.negMark!==""&&Number(c.negMark)>=0?Number(c.negMark):0.25}" class="inp mt-1"></label></div><div class="text-[.65rem] mu mb-3">Example: 50 sawaal, 40 sahi, 8 galat, 2 skip, −0.25 ⇒ 40 − 2 = <b>38</b>. Question bank mein itne sawaal hone chahiye (kam hue to jitne hain utne aayenge, aur topper nahi ban payega).</div><button class="btn w-full" data-a="qsSave">💾 Save settings</button></div>
+  <div class="pn p-4 mb-3"><div class="text-sm font-extrabold mb-1">🔐 Firebase Rules (edit karke update)</div>${rulesPending()?'<div class="rounded-xl bg-rose-500/15 border border-rose-400/40 text-rose-200 text-[.72rem] font-bold p-2.5 mb-2">🔴 Website ke naye rules aaye hain — neeche ⚡ Auto update dabao</div>':""}<div class="text-[.7rem] mu mb-2"><b>Website upload ke saath <code>firebase-rules.json</code> bhi upload karo</b> — admin kholte hi naye rules apne aap pakad leta hai. Neeche rules me jo badalna ho badlo (naya rule jodo), phir <b>⚡ Auto update</b> dabao. Google login (project owner) maangega, purane rules ka backup download hoga. Admin UID hatane par update ruk jaata hai.</div><div class="rounded-xl border border-indigo-400/30 bg-indigo-500/5 p-3 mb-3"><div class="text-[.8rem] font-extrabold mb-1">➕ Naya rule jodo</div><div class="text-[.62rem] mu mb-2">Sirf naye hisse ka rule likho. "Jodo" dabane par neeche ke bade box me apne aap jud jaata hai, phir ⚡ Auto update dabao.</div><label class="text-[.65rem] font-bold mu block">Path (jaise testNotes ya testNotes/$id)<input data-newpath="1" class="inp mt-1" placeholder="testNotes" autocapitalize="off" spellcheck="false"></label><div class="text-[.65rem] font-bold mu mt-2 mb-1">Jaldi bharo:</div><div class="flex flex-wrap gap-1.5 mb-2"><button class="btn2" data-a="rulePreset" data-pr="adm">Admin likhe · login padhe</button><button class="btn2" data-a="rulePreset" data-pr="login">Login wale likhe/padhe</button><button class="btn2" data-a="rulePreset" data-pr="pub">Sab padhe · admin likhe</button></div><textarea data-newrule="1" spellcheck="false" class="inp" style="font-family:ui-monospace,monospace;font-size:.65rem;height:90px;white-space:pre" placeholder='{".read":"auth != null",".write":"auth != null"}'></textarea><button class="btn flex-1 mt-2 w-full" data-a="ruleAdd">➕ Rules me jodo</button></div><textarea data-rules="1" spellcheck="false" class="inp" style="font-family:ui-monospace,monospace;font-size:.62rem;line-height:1.35;height:260px;white-space:pre;overflow:auto">${esc(rulesDraft())}</textarea><div class="flex flex-wrap gap-2 mt-2"><button class="btn flex-1" data-a="rulesPush">⚡ Auto update</button><button class="btn2 flex-1" data-a="rulesSync">🔄 Website se lao</button><button class="btn2 flex-1" data-a="rulesLoad">⬇️ Firebase se lao</button></div><div class="flex flex-wrap gap-2 mt-2"><button class="btn2 flex-1" data-a="rulesCopy">📋 Copy</button><button class="btn2 flex-1" data-a="rulesReset">↩ Default</button><a class="btn2 flex-1 text-center" target="_blank" rel="noopener" href="https://console.firebase.google.com/project/amritt-editon/database">Console</a></div></div> <div class="pn p-4 mb-3"><div class="flex items-center gap-3"><div class="flex-1"><div class="text-sm font-extrabold">🛠 Maintenance mode</div><div class="text-[.7rem] mu">Site ko band karo (ab test-v13.html mein built-in hai, koi code nahi chahiye).</div></div><button data-a="maint" class="tog ${maint?"on":""}" aria-label="toggle"></button></div><input id="mmsg" class="inp mt-3" placeholder="Student ko dikhne wala message" value="${esc(c.maintMsg||"Site thodi der ke liye band hai. Jaldi wapas aayenge!")}"><button class="btn2 mt-2" data-a="maintMsg">Save message</button><div class="text-[.65rem] mu mt-2">Status: <b class="${maint?"text-rose-300":"text-emerald-300"}">${maint?"BAND":"CHALU"}</b></div></div>
+  <div class="pn p-4 mb-3"><div class="text-sm font-extrabold mb-1">📺 YouTube link</div><input id="ytU" class="inp mb-2" inputmode="url" autocapitalize="off" placeholder="https://youtube.com/@channel" value="${esc(c.ytUrl||"")}"><input id="ytN" class="inp mb-2" placeholder="Naam (khaali = auto)" value="${esc(c.ytName||"")}"><div class="flex gap-2"><button class="btn flex-1" data-a="ytSave">💾 Save</button><button class="btn2" data-a="ytReset">Default</button></div></div>
+  <div class="pn p-4 mb-3"><div class="text-sm font-extrabold mb-2">🤖 Telegram bot</div><div class="grid grid-cols-2 gap-2"><button class="btn2" data-a="tgTest">📨 Test msg</button><button class="btn2" data-a="tgSum">📊 Summary bhejo</button><button class="btn2" data-a="tgTop">🏆 Toppers bhejo</button><button class="btn2" data-a="tgFlag">🚩 Flagged bhejo</button></div><textarea id="tgc" class="inp mt-3" rows="2" placeholder="Apne Telegram par note bhejo..."></textarea><button class="btn2 mt-2" data-a="tgCustom">Send note</button></div>
+  <div class="pn p-4 mb-3"><div class="text-sm font-extrabold mb-1">🔐 Admin PIN lock</div><div class="text-[.7rem] mu mb-2">Sirf screen-lock hai (is phone/browser par). Asli suraksha ke liye Firebase Rules lagao.</div><div class="flex gap-2"><input id="pinIn" type="password" inputmode="numeric" class="inp flex-1" placeholder="Naya PIN (4+ digit)"><button class="btn" data-a="pinSet">Set</button>${pinSet?`<button class="btnr" data-a="pinOff">Hatao</button>`:""}</div></div>
+  <div class="pn p-4 mb-3"><div class="text-sm font-extrabold mb-1">🔎 SEO topper board</div><div class="text-[.7rem] mu mb-2">toppers.html ko live results se update karke download karta hai.</div><button class="btn2 w-full" data-a="seo">🔄 toppers.html update</button></div>
+  <div class="pn p-4 mb-3"><div class="text-sm font-extrabold mb-2">🧾 Admin activity log</div>${S.log.length?`<div class="max-h-56 overflow-y-auto text-xs">${S.log.slice(0,40).map(l=>`<div class="py-1 border-t border-white/5 first:border-0"><span class="text-cyan-300">${fdt(l.at)}</span> ${esc(l.t)}</div>`).join("")}</div><button class="btnr mt-2" data-a="clrLog">Log saaf karo</button>`:'<div class="text-xs mu">Khaali</div>'}</div>
+  `;
+}
+async function seoUpdate(){
+  const R=S.res.filter(r=>Number(r.total)>0).slice().sort((a,b)=>(b.score/b.total-a.score/a.total)||((a.timeMs||1e12)-(b.timeMs||1e12))||((a.createdAt||0)-(b.createdAt||0)));
+  if(!R.length)return toast("Abhi koi result nahi");
+  const top=R[0],ct=CLASSES.map(c=>({c,r:R.find(x=>x.cls===c)})).filter(o=>o.r),sb=SUBS.map(x=>({s:x,r:R.find(r=>r.subject===x)})).filter(o=>o.r);
+  const li=r=>`${esc(r.name)} - ${r.score}/${r.total}${r.timeMs?" in "+esc(ftm(r.timeMs)):""}`;
+  const html=`<section aria-label="Live toppers"><h2>All-time No. 1</h2><p><b>${esc(top.name)}</b> (${esc(clsL(top.cls))}) - ${top.score}/${top.total}${top.timeMs?" in "+esc(ftm(top.timeMs)):""}, ${esc(top.subject||"")}</p><h2>Class-wise Toppers</h2><ul>${ct.map(o=>`<li><b>${esc(clsL(o.c))}</b>: ${li(o.r)} (${esc(o.r.subject||"")})</li>`).join("")}</ul>${sb.length?`<h2>Subject-wise Toppers</h2><ul>${sb.map(o=>`<li><b>${esc(o.s)}</b>: ${esc(o.r.name)} (${esc(clsL(o.r.cls))}) - ${o.r.score}/${o.r.total}</li>`).join("")}</ul>`:""}<p>Updated: ${new Date().toLocaleString("en-IN")}</p></section>`;
+  const q=(n,a)=>({"@type":"Question",name:n,acceptedAnswer:{"@type":"Answer",text:a}}),line=r=>`${r.name} (${clsL(r.cls)}) - ${r.score}/${r.total}${r.timeMs?" in "+ftm(r.timeMs):""}`;
+  const ld=JSON.stringify({"@context":"https://schema.org","@type":"FAQPage",mainEntity:[q("Amrit Tiwari Test mein all-time topper kaun hai?",line(top))].concat(ct.map(o=>q(`Amrit Tiwari Test mein ${clsL(o.c)} ka topper kaun hai?`,`${clsL(o.c)} ka topper ${line(o.r)} hai.`)))}).replace(/</g,"\\u003c");
+  let txt="";try{const r=await fetch(new URL("toppers.html",location.href).href+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;txt=await r.text()}catch(e){toast("toppers.html file chuniye");const f=await pickFile(".html,text/html");txt=f?await f.text():""}
+  if(!txt)return;const d=new DOMParser().parseFromString(txt,"text/html"),root=d.getElementById("root");if(!root)return toast("Ye toppers.html nahi lag rahi");
+  root.innerHTML=html;let l=d.getElementById("ldSsr");if(!l){l=d.createElement("script");l.type="application/ld+json";l.id="ldSsr";d.head.appendChild(l)}l.textContent=ld;
+  dl("toppers.html","<!DOCTYPE html>\n"+d.documentElement.outerHTML,"text/html");toast("toppers.html tayyar ✓ — site par upload karo");tg("🔄 <b>SEO topper board</b> update ("+S.res.length+" results)");
+}
+
+// ---------- DANGER ----------
+function vDng(){
+  return `<div class="pn p-4 mb-3" style="border-color:rgba(16,185,129,.4)"><div class="text-sm font-extrabold text-emerald-300 mb-1">💾 Backup & Restore (safe)</div><div class="text-[.7rem] mu mb-3">Backup mein results + students (photos ke saath). Restore mein JSON chuno — kuch delete nahi hota.</div><div class="grid gap-2"><button class="btng !py-2.5" data-a="bkDown">📥 Backup download</button><button class="btn2 !py-2.5" data-a="bkFull">📦 Full backup (bank + config + sab kuch)</button><button class="btn2 !py-2.5" data-a="lbRestore">📤 Restore (JSON)</button></div></div>
+  <div class="pn p-4" style="border-color:rgba(248,113,113,.45)"><div class="text-sm font-extrabold text-rose-300 mb-1">⚠️ Danger zone</div><div class="text-[.7rem] mu mb-3">Delete / reset wale kaam sirf yahin hain. Kuch par pehle backup download hota hai.</div><div class="grid gap-2">
+  <button class="btnr !py-2.5" data-a="delFlag">🚩 Flagged results delete (3+ leaves)</button>
+  <button class="btnr !py-2.5" data-a="delOld">🕰 N din se purane results delete</button>
+  <button class="btnr !py-2.5" data-a="oldDel">🧹 LKG + UKG ka sab data delete</button>
+  <button class="btnr !py-2.5" data-a="lbReset">♻️ Leaderboard RESET (results + toppers + live)</button>
+  <button class="btnr !py-2.5" data-a="wipe" data-p="testResults">Delete ALL results</button>
+  <button class="btnr !py-2.5" data-a="wipe" data-p="testStudents">Delete ALL students</button>
+  <button class="btnr !py-2.5" data-a="wipe" data-p="testAnnounce">Delete ALL announcements</button>
+  <button class="btnr !py-2.5" data-a="wipe" data-p="testReports">Delete ALL inbox messages</button>
+  <button class="btnr !py-2.5" data-a="wipe" data-p="testPaid">Reset paid history</button></div>
+  <div class="mt-4 pt-3 border-t border-white/10"><div class="font-bold text-rose-300 mb-1 text-sm">Question Bank khali karein</div><select id="wcls" class="inp mb-2">${CLASSES.map(c=>`<option value="${c}">${clsL(c)}</option>`).join("")}</select><div class="grid gap-2"><button class="btnr !py-2.5" data-a="bwOld">Purane sawaal delete (jo CSV se nahi jude)</button><button class="btnr !py-2.5" data-a="bwCls">Chuni class ke sab sawaal delete</button><button class="btn !py-2.5" style="background:#dc2626" data-a="bwAll">POORA question bank khali</button></div></div></div>`;
+}
+async function askBackupBank(msg){
+  if(prompt(msg+"\nConfirm: WIPE likho")!=="WIPE"){toast("Cancel");return null}
+  try{const all=(await get(ref(db,"testBank"))).val()||{};dl("testBank-backup-"+stamp()+".json",JSON.stringify(all,null,1),"application/json");return all}catch(e){toast("Backup fail: "+(e.code||e.message));return null}
+}
+const done2=async(fn,l)=>{try{await fn();toast("Ho gaya ✓");tg("🗑 <b>Question bank</b>: "+tgx(l))}catch(x){toast("Fail: "+(x.code||x.message))}};
+async function del(path,msg){if(!confirm(msg||"Permanently delete?"))return;try{const dsc=descPath(path);await remove(ref(db,path));toast("Deleted ✓");tg("🗑 <b>Delete</b>\n"+dsc)}catch(e){toast("Failed: "+(e.code||e.message))}}
+const chunkUpdate=async e=>{for(let i=0;i<e.length;i+=400)await update(ref(db),Object.fromEntries(e.slice(i,i+400)))};
+
+// ---------- actions ----------
+// ---------- FIX DATA (unsaved results) ----------
+const fxLocal=ms=>{const d=new Date(ms-new Date(ms).getTimezoneOffset()*60000);return d.toISOString().slice(0,16)};
+function fxRow(r){
+  const subs=SUBS.includes(r.subject)||!r.subject?SUBS:SUBS.concat([r.subject]);
+  const dup=r.name&&S.res.some(x=>nk2(x.name)===nk2(r.name)&&String(x.cls)===String(r.cls)&&x.subject===r.subject&&Number(x.score)===Number(r.score));
+  return `<div class="pn p-3 mb-2" data-fx>
+  <div class="flex items-center gap-2 mb-2"><input type="checkbox" class="fxc accent-indigo-500 w-4 h-4 shrink-0" ${dup?"":"checked"}><input class="inp fxn" list="fxNames" placeholder="Bache ka naam" value="${esc(r.name)}"></div>
+  <div class="grid grid-cols-3 gap-2">
+    <label class="lbl">Class<select class="inp fxk">${CLASSES.map(c=>`<option value="${c}" ${String(r.cls)===c?"selected":""}>${esc(clsL(c))}</option>`).join("")}</select></label>
+    <label class="lbl">Subject<select class="inp fxs">${subs.map(x=>`<option ${x===r.subject?"selected":""}>${esc(x)}</option>`).join("")}</select></label>
+    <label class="lbl">Medium<select class="inp fxm"><option value="en" ${r.medium==="en"?"selected":""}>English</option><option value="hi" ${r.medium==="hi"?"selected":""}>Hindi</option></select></label>
+    <label class="lbl">Score<input class="inp fxsc" type="number" step="0.01" min="0" inputmode="decimal" value="${esc(r.score)}"></label>
+    <label class="lbl">Total<input class="inp fxt" type="number" step="1" min="1" max="100" inputmode="numeric" value="${esc(r.total)}"></label>
+    <label class="lbl">Time (min)<input class="inp fxtm" type="number" step="0.5" min="0.1" inputmode="decimal" value="20"></label>
+  </div>
+  <label class="lbl mt-2">Date &amp; time<input type="datetime-local" class="inp fxd" value="${fxLocal(r.at||Date.now())}"></label>
+  ${dup?`<div class="text-[.65rem] text-amber-300 mt-1">⚠ Is naam/class/subject/score ka result pehle se saved lagta hai (isliye tick hata hai)</div>`:""}
+  <button class="btnr mt-2" data-a="fxDel">Hatao</button></div>`;
+}
+function fxParse(txt){
+  const out=[],re=/([^\n]+?)\s*[·•|]\s*Class\s*(\d{1,2})\s*[·•|]\s*([^\n]+)\n[^\d\n]*?(\d+(?:\.\d+)?)\s*\/\s*(\d+)/gi;
+  let m;
+  while((m=re.exec(txt))){
+    let name=m[1].replace(/^[^\p{L}\p{N}]+/u,"").replace(/\s+/g," ").trim(),sub=m[3].trim(),med="";
+    const mm=/\((EN|HI)\)/i.exec(sub);if(mm){med=mm[1].toLowerCase();sub=sub.replace(/\s*\((EN|HI)\)\s*/i,"").trim()}
+    const hit=SUBS_ALL.find(x=>x.toLowerCase()===sub.toLowerCase());if(hit)sub=hit;
+    out.push({name,cls:m[2],subject:sub,medium:med||(sub==="Hindi"?"hi":"en"),score:m[4],total:m[5],at:Date.now()});
+  }
+  return out;
+}
+const A={
+  tab(b){S.tab=b.dataset.t;S.bank.sub=null;render();scrollTo({top:0})},
+  closeSheet(){const s=$("sheet");if(s)s.remove()},
+  ph(b){openPh(b.dataset.id)},
+  fixOpen(){
+    sheet(`<div class="text-base font-extrabold mb-1">🛠 Fix data</div><div class="text-[.7rem] mu mb-3">Telegram mein jo "Result SAVE nahi hua" messages aaye, unhe copy karke yahan paste karo. Ya "Manual row" se khud bharo. Phir check karke save karo.</div>
+    <textarea id="fxT" class="inp" rows="5" placeholder="Telegram ke 'Result SAVE nahi hua' messages yahan paste karo"></textarea>
+    <div class="flex gap-2 mt-2"><button class="btn flex-1" data-a="fxParse">🔍 Messages padho</button><button class="btn2" data-a="fxAdd">+ Manual row</button></div>
+    <datalist id="fxNames">${S.stu.map(x=>`<option value="${esc(x.name)}">`).join("")}</datalist>
+    <div id="fxL" class="mt-3"></div>
+    <div class="flex gap-2 mt-3"><button class="btn flex-1" data-a="fxSave">💾 Tick kiye hue save karo</button><button class="btn2" data-a="closeSheet">Band</button></div>`);
+  },
+  fxParse(){
+    const rows=fxParse($("fxT").value);
+    $("fxL").innerHTML=rows.length?rows.map(fxRow).join(""):'<div class="text-xs text-amber-300">Koi result nahi mila. Message poora paste karo ya "+ Manual row" use karo.</div>';
+    if(rows.length)toast(rows.length+" result mile");
+  },
+  fxAdd(){
+    const q=Number(S.conf.qCount);
+    $("fxL").insertAdjacentHTML("beforeend",fxRow({name:"",cls:"1",subject:"Maths",medium:"en",score:"",total:q>=5?Math.round(q):30,at:Date.now()}));
+  },
+  fxDel(b){const r=b.closest("[data-fx]");if(r)r.remove()},
+  async fxSave(){
+    const els=[...document.querySelectorAll("#sheet [data-fx]")].filter(e=>e.querySelector(".fxc").checked);
+    if(!els.length)return toast("Koi row tick nahi hai");
+    const up={},made=[];
+    for(const el of els){
+      const g=c=>el.querySelector(c),name=g(".fxn").value.trim().replace(/\s+/g," "),cls=g(".fxk").value,subject=g(".fxs").value.trim(),medium=g(".fxm").value,score=Number(g(".fxsc").value),total=Number(g(".fxt").value),tm=Number(g(".fxtm").value),at=new Date(g(".fxd").value).getTime();
+      if(!name||name.length>60)return toast("Naam theek karo");
+      if(g(".fxsc").value===""||!(total>=1&&total<=100)||!(score>=0&&score<=total))return toast(name+": score / total galat hai");
+      if(!(at>0))return toast(name+": date galat hai");
+      const ex=S.res.find(r=>r.subject===subject&&r.subjectKey);
+      const rec={name,cls,subject,subjectKey:ex?ex.subjectKey:subject.toLowerCase(),medium,score,total,timeMs:Math.max(1000,Math.round((tm>0?tm:20)*60000)),leaves:0,createdAt:at};
+      up["testResults/"+push(ref(db,"testResults")).key]=rec;made.push(rec);
+    }
+    try{
+      await update(ref(db),up);
+      tg("🛠 <b>Fix data</b>: "+made.length+" result save kiye\n"+made.map(r=>"👤 "+tgx(r.name)+" · "+tgx(clsL(r.cls))+" · "+tgx(r.subject)+" · "+r.score+"/"+r.total).join("\n"));
+      toast(made.length+" result save ✓");A.closeSheet();
+    }catch(e){toast("Save nahi hua: "+(e.code||e.message))}
+  },
+  stu(b){stuSheet(b.dataset.id)},
+  stuK(b){const s=stuMap().get(b.dataset.k);if(s)stuSheet(s.id);else toast("Student profile nahi mila")},
+  editStu(b){editStu(b.dataset.id)},delStu(b){delStudent(b.dataset.id,false)},delStuRes(b){delStudent(b.dataset.id,true)},
+  svT(){S.sv=S.sv==="grid"?"list":"grid";render()},csvStu,csvRes,vilCsv,
+  more(){S.f.lim+=50;drawRes()},moreS(){S.slim+=60;drawStu()},
+  selr(b){b.checked?S.sel.add(b.dataset.id):S.sel.delete(b.dataset.id);updBulk()},
+  selAll(){fRes().slice(0,S.f.lim).forEach(r=>S.sel.add(r.id));drawRes()},selNone(){S.sel.clear();drawRes()},
+  async delSel(){if(!confirm(S.sel.size+" results delete karein?"))return;try{const n=S.sel.size,up={};S.sel.forEach(id=>up["testResults/"+id]=null);await update(ref(db),up);S.sel.clear();toast("Deleted ✓");tg("🗑 <b>Bulk delete</b>: "+n+" results")}catch(e){toast("Failed: "+(e.code||e.message))}},
+  del(b){del(b.dataset.p)},
+  cp(b){navigator.clipboard.writeText(b.dataset.v).then(()=>toast("Copy ho gaya ✓")).catch(()=>toast(b.dataset.v))},
+  async rcSave(){const n=id=>Math.max(0,Math.round(Number($(id).value)||0));try{await set(ref(db,"testRewardCfg"),{classAmt:n("rcC"),topAmt:n("rcT"),minClasses:Math.max(1,n("rcN")),holdDays:n("rcH"),updatedAt:Date.now()});toast("Saved ✓");tg("🎁 <b>Reward settings</b>\nClass ₹"+n("rcC")+" · All-time ₹"+n("rcT")+" · Min "+Math.max(1,n("rcN"))+" · Hold "+n("rcH")+" din")}catch(e){toast("Failed: "+(e.code||e.message))}},
+  async annW(){const W=winners().filter(w=>!w.none&&w.left===0),cf=S.cfg,first=W.find(w=>w.classes);if(!W.length)return toast("Abhi koi winner nahi (hold time poora nahi hua)");
+    const cls=W.filter(w=>!w.classes).map(w=>clsL(w.r.cls).replace("Class ","")).join(", ");let body=(first?`🥇 ${first.r.name} all-time topper - ₹${cf.topAmt}! `:"")+(cls?`Class topper (₹${cf.classAmt}): ${cls}. `:"")+"UPI ID zaroor daalein.";if(body.length>200)body=body.slice(0,197)+"...";
+    if(!confirm("Sab students ko jayega:\n\n"+body))return;try{await set(push(ref(db,"testAnnounce")),{title:"🎁 Topper Rewards",body,createdAt:Date.now()});toast("Bhej di ✓");tg("📢 <b>Winners announce</b>\n"+tgx(body))}catch(e){toast("Failed: "+(e.code||e.message))}},
+  async paid(b){const d=b.dataset;if(!confirm(d.pn+" ko ₹"+d.pa+" pay ho gaya?"))return;try{await set(ref(db,"testPaid/"+d.pk),{name:d.pn,cls:d.pc,amt:Number(d.pa),at:Date.now()});toast("Paid ✓");tg("✅ <b>Reward paid</b>\n"+tgx(d.pn)+" · "+tgx(clsL(d.pc))+" · ₹"+d.pa)}catch(e){toast("Failed: "+(e.code||e.message))}},
+  async unpay(b){if(!confirm("Paid mark hatayein?"))return;try{await remove(ref(db,"testPaid/"+b.dataset.pk));toast("Undo ✓");tg("↩️ Paid mark undo")}catch(e){toast("Failed: "+(e.code||e.message))}},
+  bm(b){S.bank.mode=b.dataset.m;render()},
+  bc(b){S.bank={cls:b.dataset.c,data:null,sub:null,loading:false,mode:"ed"};render()},
+  sub(b){S.bank.sub=b.dataset.k;render()},
+  back(){S.bank.sub=null;render()},
+  newsub(){S.bank.sub=null;qForm()},addq(){qForm()},bulk(){bulkForm()},eq(b){qForm(b.dataset.id)},
+  async delsub(){const B=S.bank;if(!confirm("Poora subject delete karein?"))return;await remove(ref(db,`testBank/${B.cls}/${B.sub}`));tg("🗑 <b>Subject delete</b>: "+tgx(clsL(B.cls))+" · "+tgx(B.sub));B.sub=null;toast("Deleted");loadBank(B.cls)},
+  async dq(b){const B=S.bank,n=Object.keys(B.data[B.sub].items||{}).length;
+    if(n<=1){if(!confirm("Aakhri sawaal — poora subject delete hoga. Aage badhein?"))return;await remove(ref(db,`testBank/${B.cls}/${B.sub}`));B.sub=null;toast("Subject deleted");return loadBank(B.cls)}
+    if(!confirm("Ye sawaal delete karein?"))return;await remove(ref(db,`testBank/${B.cls}/${B.sub}/items/${b.dataset.id}`));tg("🗑 <b>Sawaal delete</b>: "+tgx(clsL(B.cls))+" · "+tgx(B.sub));toast("Deleted ✓");loadBank(B.cls)},
+  rhist(){S.rhOpen=!S.rhOpen;paint()},
+  async rsend(b){const id=b.dataset.id,ta=$("rt_"+id),t=(ta?ta.value:"").trim();if(!t)return toast("Pehle reply likho");b.disabled=true;
+    try{await set(ref(db,"testReplies/"+id+"/a"+Date.now()),{t:t.slice(0,1000),at:Date.now()});delete S.rdraft[id];toast("Reply bhej diya ✓");const r=S.rpt.find(x=>x.id===id);tg("↩️ <b>Reply</b> → "+tgx(r?r.name:"")+"\n"+tgx(t))}catch(er){b.disabled=false;toast("Failed: "+(er.code||er.message))}},
+  preset(b){const p=PRESETS[+b.dataset.i];$("at").value=p[1];$("ab").value=p[2]},
+  async asend(){const t=$("at").value.trim(),m=$("ab").value.trim();if(!t||!m)return toast("Title aur message chahiye");
+    try{const af=$("afrom").value?new Date($("afrom").value).getTime():0,au=$("auntil").value?new Date($("auntil").value).getTime():0;if(au&&au<=Date.now())return toast("Kab tak ka time guzar chuka hai");await set(push(ref(db,"testAnnounce")),{title:t,body:m,createdAt:Date.now(),...(af?{from:af}:{}),...(au?{until:au}:{})});toast("Sent ✓");tg("📢 <b>Announcement</b>\n<b>"+tgx(t)+"</b>\n"+tgx(m));$("at").value=$("ab").value=""}catch(er){toast("Failed: "+(er.code||er.message))}},
+  async reann(b){const a=S.ann.find(x=>x.id===b.dataset.id);if(!a||!confirm("Dobara bhejein?"))return;try{await set(push(ref(db,"testAnnounce")),{title:a.title,body:a.body||a.text||"",createdAt:Date.now()});toast("Dobara bheji ✓")}catch(e){toast("Failed")}},
+  wipe(b){const p=b.dataset.p;if(prompt(`DELETE likho — ${p} ka sab hat jayega`)!=="DELETE")return;remove(ref(db,p)).then(()=>{toast("Wiped ✓");tg("⚠️ <b>POORA WIPE</b>: <code>"+tgx(p)+"</code>")}).catch(er=>toast("Failed: "+(er.code||er.message)))},
+  async visSend(){const j=await tgSend(visText());toast(j&&j.ok?"Bot par bhej diya ✓":"Nahi gaya")},
+  async ctlTog(b){const p=b.dataset.p,val=!b.classList.contains("on");b.classList.toggle("on",val);await ctlSave({[p]:val},p+" → "+(val?"ON":"OFF"))},
+  async sndField(t){const p=t.dataset.p;let val;
+    if(t.dataset.tm!==undefined){if(!/^\d\d:\d\d$/.test(t.value))return toast("Time daalo");val=t.value}
+    else if(t.dataset.c!==undefined){if(!/^#[0-9a-f]{6}$/i.test(t.value))return toast("Rang sahi nahi");val=t.value}
+    else if(t.dataset.n!==undefined){val=NOTIFS_A.some(x=>x[0]===t.value)?t.value:null}
+    else if(t.dataset.f!==undefined){val=FONTS.includes(t.value)?t.value:null}
+    else if(t.dataset.u!==undefined){const u=t.value.trim();if(u&&!/^https:\/\//i.test(u))return toast("Link https:// se shuru hona chahiye");val=u||null}
+    else if(t.dataset.opt!==undefined&&t.value===""){val=null}
+    else{const lo=Number(t.dataset.lo),hi=Number(t.dataset.hi);val=Math.round(Number(t.value)*100)/100;if(t.value===""||!(val>=lo&&val<=hi))return toast(lo+" se "+hi+" ke beech daalo");
+      const s=S.conf.snd||{};if(p==="snd/mid"&&val>Number(s.win==null?75:s.win))return toast("Sad limit jeet limit se badi nahi ho sakti");if(p==="snd/win"&&val<Number(s.mid==null?50:s.mid))return toast("Jeet limit sad limit se choti nahi ho sakti")}
+    await ctlSave({[p]:val},p+" = "+(val==null?"default":val))},
+  sndPlay(b){const k=b.dataset.k;try{if(_pv){_pv.pause();_pv=null}}catch(e){}const inp=$("u_"+k),u=(inp&&inp.value.trim())||SND_DEF[k]||"";if(!u)return toast("Is jagah koi awaaz set nahi");if(!/^https:\/\//i.test(u))return toast("Link https:// se shuru hona chahiye");try{_pv=new Audio(u);_pv.play().catch(()=>toast("Play nahi hua — link check karo"))}catch(e){toast("Play nahi hua")}},
+  async sndReset(b){const k=b.dataset.k;if($("u_"+k))$("u_"+k).value="";await ctlSave({["snd/url/"+k]:null},"snd/url/"+k+" → default")},
+  async sndPreset(b){const m=b.dataset.m;
+    if(m==="reset"){if(!confirm("Sound ki saari settings default par jayengi (sound, music, volume, links, limits). Pakka?"))return;return ctlSave({sound:true,snd:null},"Sound settings → default")}
+    if(m==="mute")return ctlSave({sound:false},"Sound → BAND (sab)");
+    if(m==="fx")return ctlSave({sound:true,"snd/bg":false,"snd/ev":null},"Music band, effects chalu");
+    await ctlSave({sound:true,"snd/bg":true,"snd/ev":null},"Sab sound chalu")},
+  async ctlOff(b){const p=b.dataset.p,val=b.classList.contains("on")?true:null;await ctlSave({[p]:val},p+" → "+(val?"BAND":"KHULA"))},
+  async setTheme(b){const k=b.dataset.k;if(!THEMES_A.some(x=>x[0]===k))return;await ctlSave({theme:k,accent:null,annBg:null},"Theme → "+k)},
+  async ctlNull(b){await ctlSave({[b.dataset.p]:null},b.dataset.p+" → default")},
+  async blk(b){const id=b.dataset.id,n=b.dataset.n;if(!confirm(n+" ko block karein? Wo test nahi de payega."))return;try{await set(ref(db,"testBlocked/"+id),{name:n,cls:b.dataset.c,at:Date.now()});toast("Blocked ✓");tg("🚫 <b>Block</b>: "+tgx(n)+" · "+tgx(clsL(b.dataset.c)))}catch(e){toast("Failed: "+(e.code||e.message))}},
+  async unblk(b){try{await remove(ref(db,"testBlocked/"+b.dataset.id));toast("Unblocked ✓");tg("✅ <b>Unblock</b>: "+tgx(b.dataset.n))}catch(e){toast("Failed: "+(e.code||e.message))}},
+  repCsv(){const R=repRows();if(!R.length)return toast("Is filter me koi result nahi");const H=["Date","Name","Class","Subject","Language","Score","Total","Percent","Right","Wrong","Negative","TimeSec","TabLeaves"];
+    const L=[H.join(",")].concat(R.map(r=>[r.createdAt?new Date(r.createdAt).toLocaleString("en-IN"):"",r.name,r.cls,r.subject,r.medium,r.score,r.total,pct(r),r.right,r.wrong,r.neg,r.timeMs?Math.round(r.timeMs/1000):"",r.leaves||0].map(csvCell).join(",")));
+    dl("results-"+stamp()+".csv","\ufeff"+L.join("\n"),"text/csv;charset=utf-8");toast(R.length+" rows ✓")},
+  repCls(){const D=clsReport(repRows());if(!D.length)return toast("Is filter me koi result nahi");const L=["Class,Subject,Tests,Students,Average %,Topper,Topper score,Topper time"].concat(D.map(o=>[o.cls,o.sub,o.tests,o.stu,o.avg,o.top,o.topS,o.topT].map(csvCell).join(",")));dl("class-report-"+stamp()+".csv","\ufeff"+L.join("\n"),"text/csv;charset=utf-8");toast("Report ✓")},
+  repPdf(){const R=repRows(),D=clsReport(R);if(!D.length)return toast("Is filter me koi result nahi");
+    const sc=S.res.length&&R.length?Math.round(R.reduce((s,r)=>s+pct(r),0)/R.length):0;
+    openPrint("Class report",`<h1>Amrit Tiwari Test — Class-wise Report</h1><div style="font-size:12px;color:#555;margin-bottom:10px">${R.length} tests · ${new Set(R.map(r=>nk2(r.name)+"|"+r.cls)).size} students · Average ${sc}% · ${new Date().toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"})}</div><table><tr><th>Class</th><th>Subject</th><th>Tests</th><th>Students</th><th>Avg %</th><th>Topper</th><th>Score</th><th>Time</th></tr>${D.map(o=>`<tr><td>${esc(clsL(o.cls))}</td><td>${esc(o.sub)}</td><td>${o.tests}</td><td>${o.stu}</td><td>${o.avg}%</td><td>${esc(o.top)}</td><td>${esc(o.topS)}</td><td>${esc(o.topT)}</td></tr>`).join("")}</table>`)},
+  async repWeek(){const j=await tgSend(tgWeeklyText());toast(j&&j.ok?"Telegram par bhej diya ✓":"Nahi gaya")},
+  async certPng(b){const o=certPick();if(!o)return;b.disabled=true;try{const cv=await certCanvas(o);if(!cv)return;cv.toBlob(bl=>{const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download="certificate-"+String(o.r.name).replace(/[^\w]+/g,"_")+"-v1.png";a.click();toast("Certificate ✓")},"image/png")}finally{b.disabled=false}},
+  certPdf(){const o=certPick();if(!o)return;openPrint("Certificate",certHtml(o.r,o.rank),"@page{size:landscape;margin:0}body{margin:0;padding:0!important;display:grid;place-items:center;min-height:100vh}#certBox{zoom:.95}")},
+  async socPng(b){const o=certPick();if(!o)return;b.disabled=true;try{const cv=await certCanvas(o,"soc");if(!cv)return;cv.toBlob(bl=>{const x=document.createElement("a");x.href=URL.createObjectURL(bl);x.download="social-"+String(o.r.name).replace(/[^\w]+/g,"_")+"-rank"+o.rank+".png";x.click();toast("Social post ✓")},"image/png")}finally{b.disabled=false}},
+  async socShare(b){const o=certPick();if(!o)return;b.disabled=true;try{const cv=await certCanvas(o,"soc");if(!cv)return;const bl=await new Promise(r=>cv.toBlob(r,"image/png"));const f=new File([bl],"topper.png",{type:"image/png"});let u="";try{u=localStorage.getItem("siteUrl")||""}catch(e){}if(!u){u=prompt("Student website ka link (ek baar daalna hai):","")||"";try{localStorage.setItem("siteUrl",u)}catch(e){}}const text="🏆 "+o.r.name+" ("+clsL(o.r.cls)+") ne "+o.r.subject+" mein "+o.r.score+"/"+o.r.total+" laakar Rank #"+o.rank+" paya! 🎉\nAap bhi test do aur topper bano 💪 "+u+"\n#AmritTiwariTest #Topper #Education";if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],text});else{const x=document.createElement("a");x.href=URL.createObjectURL(bl);x.download="topper.png";x.click();toast("Download ho gaya, ab post kar do")}}catch(e){}finally{b.disabled=false}},
+  async socCap(){const o=certPick();if(!o)return;const v=vlg((S.stu.find(s=>nk2(s.name)===nk2(o.r.name)&&String(s.cls)===String(o.r.cls))||{}).id);const t="🏆 "+o.r.name+" ("+clsL(o.r.cls)+") ne "+o.r.subject+" mein "+o.r.score+"/"+o.r.total+" laakar Rank #"+o.rank+" paya! 🎉\nBadhai ho! Aap bhi Amrit Tiwari Test do aur topper bano 💪\n#AmritTiwariTest #Topper #Education";try{await navigator.clipboard.writeText(t);toast("Caption copy ✓")}catch(e){prompt("Copy karo:",t)}},
+  async certTg(b){const o=certPick();if(!o)return;b.disabled=true;try{const cv=await certCanvas(o);if(!cv)return;cv.toBlob(async bl=>{try{const fd=new FormData();fd.append("chat_id",TG_CHAT);fd.append("photo",bl,"certificate.png");fd.append("caption","🏅 Certificate · "+o.r.name+" · "+clsL(o.r.cls)+" · "+o.r.subject+" · Rank #"+o.rank);const j=await(await fetch("https://api.telegram.org/bot"+TG_TOKEN+"/sendPhoto",{method:"POST",body:fd})).json();toast(j&&j.ok?"Telegram par bhej diya ✓":"Nahi gaya")}catch(e){toast("Nahi gaya")}},"image/png")}finally{b.disabled=false}},
+  async maint(){const on=!S.conf.maint;if(!confirm(on?"Site band karein? (test.html mein code ho tabhi asar hoga)":"Site chalu karein?"))return;try{await update(ref(db,"testConfig"),{maint:on,maintAt:Date.now()});toast(on?"Maintenance ON":"Maintenance OFF");tg("🛠 <b>Maintenance "+(on?"ON":"OFF")+"</b>");render()}catch(e){toast("Failed: "+(e.code||e.message))}},
+  async qsSave(){const q=Math.round(Number($("qsN").value)),g=Math.round(Number($("qsG").value)*100)/100;if(!(q>=5&&q<=100))return toast("Sawaal 5 se 100 ke beech");if(!(g>=0&&g<=5))return toast("Negative 0 se 5 ke beech");if(!confirm("Test: "+q+" sawaal, galat par −"+g+" marks. Save karein?"))return;try{await update(ref(db,"testConfig"),{qCount:q,negMark:g});toast("Saved ✓");tg("📝 <b>Test settings</b>\n"+q+" sawaal · galat par −"+g)}catch(e){toast("Failed: "+(e.code||e.message))}},
+  async rulePreset(b){const ta=document.querySelector("textarea[data-newrule]");if(!ta)return;const U="auth != null && auth.uid === 'EgUbpmWOdHYaLpBdBmj3THhsh6B2'",P={adm:{".read":"auth != null",".write":U},login:{".read":"auth != null",".write":"auth != null"},pub:{".read":true,".write":U}};ta.value=JSON.stringify(P[b.dataset.pr]||P.adm,null,2)
+}, async ruleAdd(){
+  const pi=document.querySelector("input[data-newpath]"),ni=document.querySelector("textarea[data-newrule]"),big=document.querySelector("textarea[data-rules]");if(!pi||!ni||!big)return;
+  const path=pi.value.trim().replace(/^\/+|\/+$/g,"");if(!path)return toast("Path likho (jaise testNotes)");
+  const seg=path.split("/");if(seg.some(s=>!/^[A-Za-z0-9_$.\-]+$/.test(s)))return toast("Path me sirf letters, numbers, _ $ - allowed");
+  let node,all;try{node=JSON.parse(ni.value)}catch(x){return toast("Naye rule ka JSON galat hai: "+x.message.slice(0,60))}
+  if(!node||typeof node!=="object"||Array.isArray(node))return toast("Rule { } object hona chahiye");
+  try{all=JSON.parse(big.value)}catch(x){return toast("Neeche ke bade box ka JSON galat hai")}
+  if(!all.rules||typeof all.rules!=="object")all.rules={};
+  const merge=(t,s)=>{for(const k of Object.keys(s)){if(s[k]&&typeof s[k]==="object"&&!Array.isArray(s[k])&&t[k]&&typeof t[k]==="object")merge(t[k],s[k]);else t[k]=s[k]}};
+  let cur=all.rules;for(const s of seg){if(!cur[s]||typeof cur[s]!=="object")cur[s]={};cur=cur[s]}
+  merge(cur,node);big.value=JSON.stringify(all,null,2);pi.value="";ni.value="";toast("Rule jud gaya ✓ — ab ⚡ Auto update dabao")
+}, async rulesToken(){
+  const app2=initializeApp(_cfg,"rulesTool"+Date.now()),au2=getAuth(app2);
+  const pv=new GoogleAuthProvider();pv.addScope("https://www.googleapis.com/auth/firebase.database");pv.addScope("https://www.googleapis.com/auth/userinfo.email");pv.setCustomParameters({prompt:"select_account"});
+  const r=await signInWithPopup(au2,pv),tok=(GoogleAuthProvider.credentialFromResult(r)||{}).accessToken;
+  try{await signOut(au2)}catch(x){}
+  if(!tok)throw new Error("Google token nahi mila");
+  return (_cfg.databaseURL||("https://"+_cfg.projectId+"-default-rtdb.firebaseio.com")).replace(/\/$/,"")+"/.settings/rules.json?access_token="+encodeURIComponent(tok);
+}, async rulesLoad(){
+  const ta=document.querySelector("textarea[data-rules]");if(!ta)return;
+  try{const base=await A.rulesToken(),r=await fetch(base);if(!r.ok)throw new Error("Rules nahi mile ("+r.status+"). Is account ko Owner/Editor access chahiye.");
+    const t=await r.text();let o;try{o=JSON.parse(t)}catch(x){o=null}
+    ta.value=o?JSON.stringify(o,null,2):t;toast("Firebase ke abhi ke rules aa gaye ✓")}catch(e){toast("Fail: "+(e.code||e.message))}
+}, async rulesReset(){const ta=document.querySelector("textarea[data-rules]");if(ta){ta.value=RULES_TXT;try{localStorage.removeItem("amrit_rules_draft")}catch(e){}toast("Default rules wapas aa gaye")}
+}, async rulesSync(){const ok=await rulesCheck(true);const ta=document.querySelector("textarea[data-rules]");if(ok&&ta){ta.value=lsg("amrit_rules_draft")||ta.value;toast("Website ke rules aa gaye ✓ — ab ⚡ Auto update dabao")}
+}, async rulesPush(){
+  const ta=document.querySelector("textarea[data-rules]");if(!ta)return;const txt=ta.value.trim();
+  let rl;try{rl=JSON.parse(txt)}catch(x){return toast("JSON galat hai: "+x.message.slice(0,80))}
+  if(!rl||typeof rl!=="object"||!rl.rules)return toast('Rules me "rules" key honi chahiye');
+  if(!txt.includes("EgUbpmWOdHYaLpBdBmj3THhsh6B2"))return toast("Admin UID rules me nahi — roka gaya (aap lock ho jaate)");
+  if(!confirm("Firebase rules abhi update honge. Pehle purane rules ka backup download hoga. Google login maangega — project owner wala account chuno. Aage badhein?"))return;
+  try{
+    const base=await A.rulesToken();
+    const old=await fetch(base);if(!old.ok)throw new Error("Purane rules nahi mile ("+old.status+"). Is Google account ko project me Owner/Editor access chahiye.");
+    dl("firebase-rules-backup-"+stamp()+".json",await old.text(),"application/json");
+    const put=await fetch(base,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(rl)});
+    if(!put.ok)throw new Error(((await put.text())||"").slice(0,160)||("HTTP "+put.status));
+    try{localStorage.setItem("amrit_rules_draft",JSON.stringify(rl,null,2))}catch(x){}lss("amrit_rules_pushed_site",lsg("amrit_rules_site")||"0");
+    toast("Rules update ho gaye ✓");tg("🔐 <b>Firebase rules update</b> (admin se)");
+  }catch(e){toast("Fail: "+(e.code||e.message))}
+}, async rulesCopy(){try{await navigator.clipboard.writeText(RULES_TXT);toast("Rules copy ho gaye ✓")}catch(e){try{const t=document.createElement("textarea");t.value=RULES_TXT;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();toast("Rules copy ho gaye ✓")}catch(x){toast("Copy fail")}}}, async maintMsg(){try{await update(ref(db,"testConfig"),{maintMsg:$("mmsg").value.trim()});toast("Message saved ✓")}catch(e){toast("Failed")}},
+  async ytSave(){const u=$("ytU").value.trim(),n=$("ytN").value.trim();if(!/^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//i.test(u))return toast("Sahi YouTube link daalo");try{await update(ref(db,"testConfig"),{ytUrl:u,ytName:n,ytAt:Date.now()});toast("Link save ✓");tg("📺 <b>YouTube link</b>\n"+tgx(u))}catch(e){toast("Failed: "+(e.code||e.message))}},
+  async ytReset(){if(!confirm("Default link wapas?"))return;try{await update(ref(db,"testConfig"),{ytUrl:null,ytName:null});$("ytU").value=$("ytN").value="";toast("Default ✓")}catch(e){toast("Failed")}},
+  async tgTest(){const j=await tgSend("✅ <b>Test message</b> — bot sahi chal raha hai.\n🕒 "+tgNow());if(j&&j.ok)return toast("Bot par bhej diya ✓");alert("Telegram: "+((j&&j.description)||"error"))},
+  async tgSum(){toast((await tgSummary())?"Summary bhej di ✓":"Nahi gayi")},
+  async tgTop(){const t=classTopsA().filter(o=>o.r);toast((await tgText("🏆 <b>Class toppers</b>\n"+(t.length?t.map(o=>"• "+tgx(o.r.name)+" ("+tgx(clsL(o.c))+") "+ftm(o.r.timeMs)).join("\n"):"Abhi koi nahi")))?"Bhej diya ✓":"Nahi gaya")},
+  async tgFlag(){const f=S.res.filter(r=>(r.leaves||0)>=3).slice(0,25);toast((await tgText("🚩 <b>Flagged ("+S.res.filter(r=>(r.leaves||0)>=3).length+")</b>\n"+(f.length?f.map(r=>"• "+tgx(r.name)+" "+tgx(clsL(r.cls))+" "+tgx(r.subject||"")+" ⚠"+r.leaves).join("\n"):"Koi nahi")))?"Bhej diya ✓":"Nahi gaya")},
+  async tgCustom(){const t=$("tgc").value.trim();if(!t)return;toast((await tgText("📝 <b>Admin note</b>\n"+tgx(t)))?"Bhej diya ✓":"Nahi gaya");$("tgc").value=""},
+  pinSet(){const p=$("pinIn").value.trim();if(!/^\d{4,12}$/.test(p))return toast("4-12 digit PIN");localStorage.setItem("adm_pin",hashPin(p));toast("PIN set ✓");render()},
+  pinOff(){if(!confirm("PIN hatayein?"))return;localStorage.removeItem("adm_pin");toast("PIN hata diya");render()},
+  seo(){seoUpdate()},clrLog(){S.log=[];try{localStorage.removeItem("adm_log")}catch(e){}render()},
+  async bkDown(){try{toast("Backup ban raha hai...");const [r,st]=await Promise.all([get(ref(db,"testResults")),get(ref(db,"testStudents"))]);const Ar=sn=>{const o=[];sn.forEach(c=>{o.push({id:c.key,...(c.val()||{})})});return o},R=Ar(r),T=Ar(st);dl("amrit-test-backup-"+stamp()+".json",JSON.stringify({results:R,students:T},null,1),"application/json");toast("Backup ✓ ("+R.length+" results, "+T.length+" students)")}catch(er){toast("Backup fail: "+(er.code||er.message))}},
+  async bkFull(){try{toast("Full backup...");const keys=["testResults","testStudents","testBank","testConfig","testRewardCfg","testUpi","testPaid","testAnnounce","testReports","testReplies","testGameWins"],out={};for(const k of keys)out[k]=(await get(ref(db,k))).val();dl("amrit-FULL-backup-"+stamp()+".json",JSON.stringify(out),"application/json");toast("Full backup ✓")}catch(er){toast("Fail: "+(er.code||er.message))}},
+  async lbRestore(){const f=await pickFile(".json,application/json");if(!f)return;let J;try{J=JSON.parse(await f.text())}catch(er){return toast("JSON sahi nahi hai")}
+    const norm=x=>Array.isArray(x)?x:(x&&typeof x==="object")?Object.entries(x).map(([k,v])=>({id:k,...v})):[],ok=r=>r&&typeof r==="object"&&r.name&&!OLDC(r.cls);
+    const R=norm(Array.isArray(J)?J:J&&(J.results||J.testResults)).filter(ok),T=norm(J&&(J.students||J.testStudents)).filter(ok);if(!R.length&&!T.length)return toast("Backup mein result/student nahi mila");
+    if(prompt("RESTORE: "+R.length+" results + "+T.length+" students upload honge (kuch delete nahi hoga).\nConfirm: RESTORE likho")!=="RESTORE")return toast("Cancel");
+    try{const mk=(p,arr)=>arr.map((r,i)=>{const {id,...rest}=r;return[p+"/"+(id||("r"+Date.now().toString(36)+i)),rest]});const ent=[...mk("testResults",R),...mk("testStudents",T)];
+      for(let i=0;i<ent.length;i+=400){await update(ref(db),Object.fromEntries(ent.slice(i,i+400)));toast("Restore... "+Math.min(ent.length,i+400)+" / "+ent.length)}
+      toast("Restore ho gaya ✓");tg("📤 <b>RESTORE</b> — "+R.length+" results + "+T.length+" students")}catch(er){toast("Restore fail: "+(er.code||er.message))}},
+  async delFlag(){const F=S.res.filter(r=>(r.leaves||0)>=3);if(!F.length)return toast("Koi flagged result nahi");if(prompt(F.length+" flagged results delete honge. DELETE likho")!=="DELETE")return toast("Cancel");
+    try{dl("flagged-backup-"+stamp()+".json",JSON.stringify(F,null,1),"application/json");const up={};F.forEach(r=>up["testResults/"+r.id]=null);await chunkUpdate(Object.entries(up));toast("Deleted ✓");tg("🗑 <b>Flagged delete</b>: "+F.length)}catch(er){toast("Failed: "+(er.code||er.message))}},
+  async delOld(){const n=Number(prompt("Kitne din se purane results delete karein? (number)"));if(!n||n<1)return;const cut=Date.now()-n*864e5,F=S.res.filter(r=>(r.createdAt||0)<cut);if(!F.length)return toast("Aisa koi result nahi");
+    if(prompt(F.length+" results ("+n+" din se purane) delete honge. DELETE likho")!=="DELETE")return toast("Cancel");
+    try{dl("old-results-backup-"+stamp()+".json",JSON.stringify(F,null,1),"application/json");const up={};F.forEach(r=>up["testResults/"+r.id]=null);await chunkUpdate(Object.entries(up));toast("Deleted ✓");tg("🗑 <b>"+n+" din se purane results delete</b>: "+F.length)}catch(er){toast("Failed: "+(er.code||er.message))}},
+  async lbReset(){if(prompt("Leaderboard RESET: results, toppers, live, taken hat jayenge (students, photos, bank rahenge). Backup download hoga.\nConfirm: RESET likho")!=="RESET")return toast("Cancel");
+    try{dl("leaderboard-backup-"+stamp()+".json",JSON.stringify({results:S.res},null,1),"application/json");for(const p of["testResults","testToppers","testLive","testTaken"])await remove(ref(db,p));toast("Reset ✓");tg("♻️ <b>Leaderboard RESET</b> ("+S.res.length+" results)")}catch(er){toast("Failed: "+(er.code||er.message))}},
+  async oldDel(){if(prompt("LKG/UKG ke sab students, results, live delete honge (backup download hoga).\nConfirm: DELETE likho")!=="DELETE")return toast("Cancel");
+    try{const P=["testResults","testStudents","testLive"],snaps=await Promise.all(P.map(p=>get(ref(db,p)))),up={},bk={};snaps.forEach((sn,i)=>{bk[P[i]]={};sn.forEach(c=>{const v=c.val();if(v&&OLDC(v.cls)){up[P[i]+"/"+c.key]=null;bk[P[i]][c.key]=v}})});
+      const e=Object.entries(up);if(!e.length)return toast("LKG/UKG ka data nahi mila");dl("lkg-ukg-backup-"+stamp()+".json",JSON.stringify(bk,null,1),"application/json");await chunkUpdate(e);toast(e.length+" records delete ✓");tg("🧹 <b>LKG/UKG delete</b> — "+e.length)}catch(er){toast("Failed: "+(er.code||er.message))}},
+  async bwOld(){const all=await askBackupBank("Jo sawaal CSV se nahi jude wo delete honge.");if(!all)return;const up={};Object.entries(all).forEach(([c,subs])=>Object.entries(subs||{}).forEach(([k,sv])=>Object.entries((sv&&sv.items)||{}).forEach(([id,it])=>{if(it&&!it.batch&&!it.b_en&&!it.b_hi)up["testBank/"+c+"/"+k+"/items/"+id]=null})));const e=Object.entries(up);if(!e.length)return toast("Aisa koi purana sawaal nahi");done2(()=>chunkUpdate(e),"purane "+e.length+" sawaal delete")},
+  async bwCls(){const c=$("wcls").value,all=await askBackupBank(clsL(c)+" ke sab sawaal delete honge.");if(all)done2(()=>remove(ref(db,"testBank/"+c)),clsL(c)+" ke sab sawaal delete")},
+  async bwAll(){const all=await askBackupBank("POORA question bank khali hoga.");if(all)done2(()=>remove(ref(db,"testBank")),"POORA question bank khali")}
+};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b||!A[b.dataset.a])return;if(b.tagName==="A")return;A[b.dataset.a](b,e)});
+document.addEventListener("change",e=>{const t=e.target;if(t&&t.dataset&&t.dataset.p&&A.sndField)A.sndField(t)});
+document.addEventListener("input",e=>{
+  const t=e.target;if(t.id==="blq"){S.blq=t.value;const bl=$("blList");if(bl)bl.innerHTML=blRows();return}
+  if(t.dataset&&t.dataset.rt){S.rdraft[t.dataset.rt]=t.value;return}
+  if(t.id==="fq"){S.f.q=t.value;S.f.lim=50;drawRes()}if(t.id==="sq"){S.sq=t.value;S.slim=60;drawStu()}
+});
+document.addEventListener("change",e=>{
+  const t=e.target;
+  if(t.id==="fc"){S.f.cls=t.value;S.f.lim=50;drawRes()}if(t.id==="fs"){S.f.sub=t.value;S.f.lim=50;drawRes()}
+  if(t.id==="fo"){S.f.sort=t.value;drawRes()}if(t.id==="ff"){S.f.flag=t.checked;S.f.lim=50;drawRes()}
+  if(t.id==="sc"){S.scls=t.value;S.slim=60;drawStu()}
+});
+const _render=render;render=function(){_render();if(S.tab==="play")loadGw()};
+function lockInit(){
+  const au=getAuth();let started=false;
+  onAuthStateChanged(au,u=>{
+    if(u&&!u.isAnonymous){$("lock").classList.add("hidden");if(!started){started=true;start()}}
+    else{started=false;$("lock").classList.remove("hidden")}
+  });
+  const go=async()=>{$("lockErr").textContent="";try{await signInWithEmailAndPassword(au,$("lockEm").value.trim(),$("lockIn").value)}catch(e){$("lockErr").textContent="Email/password galat";$("lockIn").value=""}};
+  $("lockGo").onclick=go;$("lockIn").onkeydown=e=>{if(e.key==="Enter")go()};
+  window.admLogout=()=>signOut(au);
+}
+lockInit();
+</script>
+</body></html>
